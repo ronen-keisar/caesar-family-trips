@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>טיול משפחתי בבוקרשט וחבל טרנסילבניה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Romanian tricolour: albastru / galben / rosu */
+  --navy:#002B7F;      /* flag blue — also the brand navy */
+  --gold:#FCD116;      /* flag yellow — fills only, never text */
+  --red:#CE1126;       /* flag red — meaning only, always with a word */
+  --ink:#0F172A;
+  --s50:#F8FAFC; --s100:#F1F5F9; --s200:#E2E8F0; --muted:#64748B;
+  --f:'Assistant',Arial,Helvetica,sans-serif;
+}
+.tricolor{height:6px;display:flex}
+.tricolor i{flex:1}
+.tricolor i:nth-child(1){background:#002B7F}
+.tricolor i:nth-child(2){background:#FCD116}
+.tricolor i:nth-child(3){background:#CE1126}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font-family:var(--f);font-size:16px;line-height:1.7}
+.wrap{max-width:900px;margin:0 auto;padding:0 22px 80px}
+
+/* hero */
+.hero{background:var(--navy);color:#fff;padding:54px 22px 46px}
+.hero-in{max-width:900px;margin:0 auto}
+.hero h1{font-weight:700;font-size:35px;line-height:1.2;margin:0 0 10px;letter-spacing:-.01em}
+.hero .motto{font-weight:400;font-size:16.5px;color:#C7D2E8;margin:0 0 24px}
+.rule{height:4px;width:84px;border-radius:2px;margin-bottom:24px;display:flex;overflow:hidden}
+.rule i{flex:1}
+.rule i:nth-child(1){background:#FCD116}
+.rule i:nth-child(2){background:#CE1126}
+.hero p{color:#DCE3F0;font-size:15.5px;max-width:64ch;margin:0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:1px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.18);border-radius:12px;overflow:hidden;margin-top:30px}
+.stat{background:var(--navy);padding:14px 16px}
+.stat .v{font-weight:700;font-size:23px;color:#fff;line-height:1.2}
+.stat .l{font-size:12px;color:#A9BAD9}
+
+/* nav */
+nav.jump{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--s200);padding:11px 0;margin-bottom:38px}
+nav.jump .in{max-width:900px;margin:0 auto;padding:0 22px;display:flex;gap:7px;flex-wrap:wrap}
+nav.jump a{font-size:13.5px;text-decoration:none;color:var(--navy);background:var(--s100);border-radius:20px;padding:4px 13px;font-weight:600;white-space:nowrap}
+nav.jump a:hover{background:var(--s200)}
+
+section{margin-bottom:54px;scroll-margin-top:64px}
+h2{font-weight:700;color:var(--navy);font-size:26px;margin:0 0 6px;letter-spacing:-.01em}
+h2 + .lede{color:#475569;font-size:15px;margin:0 0 22px;max-width:66ch}
+
+/* route */
+.route{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:14px}
+.leg{background:var(--s100);border:1px solid var(--s200);border-radius:12px;padding:15px 17px;position:relative}
+.leg::before{content:"";position:absolute;top:0;right:0;left:0;height:3px;background:var(--gold);border-radius:12px 12px 0 0}
+.leg .n{font-size:11.5px;color:var(--muted);font-weight:600;letter-spacing:.04em;margin-bottom:2px}
+.leg .t{font-weight:700;color:var(--navy);font-size:17px}
+.leg .d{font-size:13.5px;color:#475569;margin-top:3px;line-height:1.55}
+.drive{font-size:14px;color:#475569;background:var(--s50);border:1px dashed var(--s200);border-radius:9px;padding:11px 15px}
+
+/* day */
+.day{border:1px solid var(--s200);border-radius:13px;overflow:hidden;margin-bottom:16px}
+.day-h{background:var(--s100);padding:13px 18px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--s200)}
+.day-h .dt{font-weight:700;color:var(--navy);font-size:15.5px;white-space:nowrap}
+.day-h .ti{font-weight:600;font-size:16px}
+.day-h .loc{font-size:12.5px;color:var(--muted);margin-inline-start:auto;white-space:nowrap}
+.day-b{padding:15px 18px 17px}
+.line{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--s200);align-items:flex-start}
+.line:last-child{border-bottom:0;padding-bottom:0}
+.line:first-child{padding-top:0}
+.kind{font-size:11px;font-weight:700;color:#fff;background:var(--navy);border-radius:4px;padding:2px 7px;white-space:nowrap;margin-top:5px;flex-shrink:0;min-width:64px;text-align:center}
+.kind.eat{background:var(--gold);color:var(--ink)}
+.kind.stay{background:var(--ink)}
+.line .body{flex:1;min-width:0}
+.line .ttl{font-weight:600;font-size:16px}
+.line .ttl a{color:var(--navy);text-decoration:none;border-bottom:1px solid var(--s200)}
+.line .ttl a:hover{border-bottom-color:var(--gold)}
+.line .meta{font-size:13.5px;color:var(--muted);margin-top:1px;line-height:1.55}
+.line .say{font-size:15px;color:#334155;margin-top:6px;padding-inline-start:12px;border-inline-start:3px solid var(--gold)}
+.price{font-weight:700;font-size:13.5px;color:var(--navy);white-space:nowrap;font-variant-numeric:tabular-nums;flex-shrink:0;margin-top:3px;text-align:start;line-height:1.35}
+.price em{display:block;font-style:normal;font-weight:500;font-size:12px;color:var(--muted)}
+td.n em{display:block;font-style:normal;font-weight:500;font-size:12.5px;color:var(--muted)}
+.who{display:inline-block;font-size:12px;background:var(--s100);border:1px solid var(--s200);border-radius:11px;padding:0 9px;color:#475569;margin-inline-start:6px;vertical-align:1px;font-weight:500}
+.skip{background:var(--s50);border:1px solid var(--s200);border-radius:9px;padding:10px 14px;font-size:14.5px;color:#334155;margin-top:10px}
+.skip b{color:var(--navy)}
+.alert{background:#fff;border:1px solid var(--s200);border-inline-start:4px solid var(--red);border-radius:9px;padding:10px 14px;font-size:14.5px;color:#334155;margin-top:10px}
+.alert b{color:var(--red)}
+
+/* picks */
+.picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(262px,1fr));gap:13px}
+.pick{border:1px solid var(--s200);border-radius:12px;padding:16px 18px;background:var(--s50)}
+.pick .nm{font-weight:700;color:var(--navy);font-size:17px;margin-bottom:1px}
+.pick .nm a{color:var(--navy);text-decoration:none}
+.pick .nm a:hover{text-decoration:underline}
+.pick .ct{font-size:12.5px;color:var(--muted);margin-bottom:8px}
+.pick p{margin:0;font-size:14.5px;color:#334155}
+
+table{width:100%;border-collapse:collapse;font-size:14.5px;border:1px solid var(--s200);border-radius:12px;overflow:hidden}
+th,td{padding:10px 13px;text-align:right;border-bottom:1px solid var(--s200);vertical-align:top}
+th{font-weight:700;color:var(--navy);font-size:13px;background:var(--s100)}
+tr:last-child td{border-bottom:0}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+td a{color:var(--navy)}
+
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(246px,1fr));gap:13px}
+.tip{border:1px solid var(--s200);border-radius:12px;padding:15px 18px}
+.tip h4{font-weight:700;color:var(--navy);font-size:15.5px;margin:0 0 5px}
+.tip p{margin:0;font-size:14.5px;color:#334155}
+
+footer{border-top:1px solid var(--s200);padding-top:20px;font-size:13.5px;color:var(--muted)}
+footer strong{color:var(--ink)}
+@media print{
+  nav.jump{display:none}
+  .hero{padding:30px 22px 26px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body,.hero,.stat,.kind,.leg,.pick,th,.tricolor i,.rule i{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .wrap{padding-bottom:10px}
+  section{margin-bottom:26px;break-inside:auto}
+  .day,.pick,.tip,.leg,.alert,.skip{break-inside:avoid;page-break-inside:avoid}
+  .line{break-inside:avoid;page-break-inside:avoid}
+  tr{break-inside:avoid;page-break-inside:avoid}
+  h2{break-after:avoid;page-break-after:avoid}
+  a{text-decoration:none}
+  footer{break-inside:avoid}
+}
+@page{margin:12mm 10mm}
+</style>
+</head>
+<body>
+
+<div class="tricolor"><i></i><i></i><i></i></div>
+<div class="hero">
+  <div class="hero-in">
+    <h1>טיול משפחתי בבוקרשט וחבל טרנסילבניה</h1>
+    <p class="motto">16 ימים · אוגוסט 2026 · שני הורים וילדים בני 8, 11 ו־13</p>
+    <div class="rule"><i></i><i></i></div>
+    <p>מסלול אמיתי, עם רכב שכור ושלושה בסיסי לינה. כל מקום ברשימה ביקרנו בו בעצמנו, וכל המלצה כאן היא ההתרשמות שלנו — כולל המקומות שלא היו שווים את הזמן. המחירים הם מה ששולם בפועל, בליי רומני.</p>
+    <div class="stats">
+      <div class="stat"><div class="v">16</div><div class="l">ימים</div></div>
+      <div class="stat"><div class="v">3</div><div class="l">בסיסי לינה</div></div>
+      <div class="stat"><div class="v">~900</div><div class="l">ק״מ ברכב</div></div>
+      <div class="stat"><div class="v">5</div><div class="l">נפשות</div></div>
+    </div>
+  </div>
+</div>
+
+<nav class="jump"><div class="in">
+  <a href="#route">המסלול</a>
+  <a href="#days">יום אחר יום</a>
+  <a href="#eat">איפה לאכול</a>
+  <a href="#sweet">קינוחים</a>
+  <a href="#do">מחירי אטרקציות</a>
+  <a href="#tips">טיפים</a>
+</div></nav>
+
+<div class="wrap">
+
+<!-- ROUTE -->
+<section id="route">
+  <h2>המסלול בגדול</h2>
+  <p class="lede">לולאה נוחה מבוקרשט צפונה להרים וחזרה. אין נסיעה אחת ארוכה — הכי ארוך הוא כשעתיים.</p>
+  <div class="route">
+    <div class="leg">
+      <div class="n">בסיס 1 · 3 לילות</div>
+      <div class="t">בוקרשט</div>
+      <div class="d">31.7–3.8 · הסתגלות, אטרקציות מקורות והמסעדות הטובות</div>
+    </div>
+    <div class="leg">
+      <div class="n">בסיס 2 · 6 לילות</div>
+      <div class="t">פויאנה מארולוי</div>
+      <div class="d">3.8–9.8 · וילה כפרית שממנה יוצאים כל יום לברשוב, בראן וזרנשט</div>
+    </div>
+    <div class="leg">
+      <div class="n">בסיס 3 · 2 לילות</div>
+      <div class="t">סינאיה</div>
+      <div class="d">9.8–11.8 · עמק פרהובה, טירות ורכבלים</div>
+    </div>
+    <div class="leg">
+      <div class="n">חזרה · 4 לילות</div>
+      <div class="t">מרכז בוקרשט</div>
+      <div class="d">11.8–15.8 · סיורים, קולינריה וטבע מדרום לעיר</div>
+    </div>
+  </div>
+  <p class="drive"><strong>נסיעות עיקריות:</strong> אוטופני→סלניק פרהובה ~100 ק״מ · סלניק→פויאנה מארולוי ~140 ק״מ · פויאנה מארולוי→ברשוב ~50 דק׳ · ברשוב→סינאיה ~50 ק״מ · סינאיה→בוקרשט ~125 ק״מ · בוקרשט→פארק קומנה ~40 ק״מ. כל הקטעים על כבישים טובים; DN1 בין ברשוב לבוקרשט נתקע בסופי שבוע, שווה לצאת מוקדם.</p>
+</section>
+
+<!-- DAYS -->
+<section id="days">
+  <h2>יום אחר יום</h2>
+  <div class="alert" style="margin:0 0 20px"><b>לפני הכל — על הרכב:</b>
+    שכרנו דרך <a href="https://www.discovercars.com/" target="_blank">DiscoverCars.com</a> מסוכנות בשם
+    <a href="https://www.google.com/maps/search/?api=1&query=Trio%20Rent%20a%20Car%20Otopeni" target="_blank">Trio Rent a Car Otopeni</a>.
+    הסוכנות קטנה מאוד, ולמרות שיש לה המון המלצות — כשהגענו הרכב שהזמנו פשוט לא היה זמין (לטענתם עבר תאונה),
+    ולא היה להם שום רכב ״גדול״ אחר בנמצא. בסוף נאלצנו להסתפק בפולקסווגן Taigo, שהייתה קטנה למידותינו ועם תא מטען קטן במיוחד.
+    <strong>ההמלצה שלנו: הזמינו מסוכנות גדולה יותר עם מבחר רכבים רחב</strong> — בסוכנות קטנה אין למי לגלגל אתכם כשהרכב שהזמנתם לא שם.
+  </div>
+
+  <div class="day">
+    <div class="day-h"><span class="dt">31.7</span><span class="ti">נחיתה בבוקרשט</span><span class="loc">בוקרשט</span></div>
+    <div class="day-b">
+      <div class="line"><span class="kind eat">ארוחה</span><div class="body">
+        <div class="ttl"><a href="https://www.google.com/maps/search/?api=1&query=Restaurant%20Allucinante%20Calea%2013%20Septembrie%2085%20Bucharest" target="_blank">Allucinante</a></div>
+        <div class="meta">Calea 13 Septembrie 85 · איטלקי־ים תיכוני, ליד ה־JW Marriott</div>
+        <div class="say">מסעדה מאוד מומלצת, קולינריה ברמה גבוהה מאוד. פתיחה מצוינת לטיול.</div>
+      </div><span class="price">472 RON<em>≈ ₪321</em></span></div>
+    </div>
+  </div>
+
+  <div class="day">
+    <div class="day-h"><span class="dt">1.8</span><span class="ti">פארק לייק ואוכל טוב</span><span class="loc">בוקרשט</span></div>
+    <div class="day-b">
+      <div class="line"><span class="kind">אטרקציה</span><div class="body"><div class="ttl"><a href="https://www.google.com/maps/search/?api=1&query=ParkLake%20Shopping%20Center%20Bucharest" target="_blank">ParkLake Shopping Center</a></div><div class="meta">צמוד לפארק טיטאן · קניון נוח למשפחות, חניה 20 ליי</div></div></div>
+      <div class="line"><span class="kind eat">ארוחה</span><div class="body">
+        <div class="ttl"><a href="https://www.google.com/maps/search/?api=1&query=Golden%20Blitz%20Strada%20Razoare%2023%20Bucharest" target="_blank">Golden Blitz</a></div>
+        <div class="meta">Str. Răzoare 23 · סטייקהאוס עם גינה ומוזיקה חיה, חניה חופשית</div>
+        <div class="say">מומלצת מאוד, קולינריה ברמה גבוהה מאוד — יחסית יקרה לרומניה, וזה עדיין שווה.</div>
+      </div><span class="price">838 RON<em>≈ ₪570</em></span></div>
+    </div>
+  </div>
+
+  <div class="day">
+    <div class="day-h"><span class="dt">2.8</span><span class="ti">שלוש אטרקציות בתוך קניון אחד</span><span class="loc">AFI קוטרוצ׳ן</span></div>
+    <div class="day-b">
+      <div class="line"><span class="kind">אטרקציה</span><div class="body">
+        <div class="ttl"><a href="https://www.google.com/maps/search/?api=1&query=Museum%20of%20Senses%20AFI%20Cotroceni%20Bucuresti" target="_blank">Museum of Senses</a> — מוזיאון החושים</div>
+        <div class="meta">50+ מתקנים — מבוך מראות, מנהרת ורטקס, חדר משופע, קיר מסמרים ופינות צילום. פתוח 10:00–22:00 · סופ״ש 75 ליי מבוגר / 60 ילד, באמצע השבוע 65 / 50, כרטיס משפחתי 2+2 ב־230</div>
+      </div></div>
+      <div class="line"><span class="kind">אטרקציה</span><div class="body"><div class="ttl"><a href="https://patinoarafi.ro/en/schedule-and-prices/" target="_blank">Cotroceni On Ice</a> — החלקה על הקרח<span class="who">הילדים</span></div><div class="meta">פתוח כל השנה, מקטעים של 90 דקות · 40–45 ליי מבוגר, 35–40 ילד, מחליקיים 30 ליי</div></div><span class="price">190 RON<em>≈ ₪129</em></span></div>
+      <div class="line"><span class="kind">אטרקציה</span><div class="body"><div class="ttl"><a href="https://portvr.ro/" target="_blank">Port VR</a><span class="who">הילדים</span></div><div class="meta">ליד Cinema City · סימולטורים ומשחקי VR, כמה סבבים</div></div><span class="price">140 RON<em>≈ ₪95</em></span></div>
+      <div class="skip"><b>למה זה עובד:</b> כל השלוש נמצאות בתוך מתחם AFI קוטרוצ׳ן, בהליכה של דקות זו מזו. חונים פעם אחת, ויש יום שלם ממוזג בלי להזיז את הרכב — הצלה אמיתית ביום חם.</div>
+    </div>
+  </div>
+
+  <div class="day">
+    <div class="day-h"><span class="dt">3.8</span><span class="ti">מכרה המלח, ואז צפונה להרים</span><span class="loc">סלניק פרהובה → ברשוב</span></div>
+    <div class="day-b">
+      <div class="line"><span class="kind">אטרקציה</span><div class="body">
+        <div class="ttl"><a href="https://www.google.com/maps/search/?api=1&query=Salina%20Slanic%20Prahova%20Mina%20Unirea" target="_blank">Salina Slănic Prahova</a> — מכרה המלח</div>
+        <div class="meta">מינה אוניריאה, 208 מ׳ עומק · 60 ליי מבוגר / 45 ילד. בפנים יש שולחנות פינג־פונג ומגרשי כדורגל וטניס, הכל בתשלום נפרד — קחו מזומן</div>
+        <div class="say">עצירה מושלמת בדרך צפונה: יורדים מהחום של הקיץ ל־12 מעלות, והילדים מבלים שעתיים בלי להתלונן.</div>
+      </div><span class="price">305 RON<em>≈ ₪207</em></span></div>
+      <div class="line"><span class="kind">אטרקציה</span><div class="body"><div class="ttl"><a href="https://www.planetariu.ro/" target="_blank">Supernova Planetarium</a></div><div class="meta">בתוך המכרה עצמו, ליד Sala Genezei — מגיעים עם השאטל · כיפה דיגיטלית 360°, 35 ליי ילד / 45 מבוגר</div></div><span class="price">140 RON<em>≈ ₪95</em></span></div>
+      <div class="line"><span class="kind eat">ארוחה</span><div class="body">
+        <div class="ttl"><a href="https://magnoliacenter.ro/food-court/" target="_blank">Hall of Food</a>, קניון Magnolia</div>
+        <div class="meta">Str. Crișului 18, ברשוב · פתוח 11:00–21:00</div>
+        <div class="say">מומלץ מאוד. פוד קורט של קניון קטן עם מגוון מאוד גדול של דוכני מזון — כל מה שניסינו היה מצוין. חזרנו לכאן שוב.</div>
+      </div></div>
+      <div class="line"><span class="kind stay">לינה</span><div class="body">
+        <div class="ttl"><a href="https://maps.app.goo.gl/SdF9ZfyqJGTTRMkc6" target="_blank">Casa Raul</a>, פויאנה מארולוי</div>
+        <div class="meta">כ־30–60 דקות נסיעה כמעט מכל נקודה רלוונטית באזור</div>
+        <div class="say">מאוד משתלם. הווילה גדולה ומרווחת, יש בה את כל מה שצריך כולל מטבח חוץ גדול, ומאוד נקייה. ההיילייט הכי גדול הוא אנה המארחת — טיפלה בזריזות רבה בכל בקשה והייתה מאוד נעימה.</div>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="day">
+    <div class="day-h"><span class="dt">4.8</span><span class="ti">פארק המים</span><span class="loc">ברשוב</span></div>
+    <div class="day-b">
+      <div class="line"><span class="kind">אטרקציה</span><div class="body">
+        <div class="ttl"><a href="https://www.paradisulacvatic.ro/" target="_blank">Aquatic Paradise</a> — פארק מים</div>
+        <div class="meta">B-dul Griviței 2F, ברשוב · חלק מקורה וחלק פתוח בקיץ. כרטיס 3 שעות כ־75 ליי במחיר מלא, 4 שעות 85, יום שלם 100 · חניה חופשית</div>
+        <div class="say">יש תעריף ילד ותעריף סטודנט — לקחנו כרטיס 3 שעות, מחיר ילד לבת ה־8 ומחיר סטודנט לבנות 11 ו־13, וזה חסך לא מעט. הפארק נחמד מאוד. שווה לדעת שגיל 13 הוא בערך הגבול העליון של מי שייהנה — אבל כל הילדים שלנו נהנו.</div>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="day">
+    <div class="day-h"><span class="dt">5.8</span><span class="ti">קניון זרנשטי וטירת בראן</span><span class="loc">זרנשט · בראן</span></div>
+    <div class="day-b">
+      <div class="line"><span class="kind">אטרקציה</span><div class="body">
+        <div class="ttl"><a href="https://maps.app.goo.gl/ThukRV5Zmuvz4FmJ9" target="_blank">קניון זרנשטי</a> (Prăpăstiile Zărneștilor)</div>
+        <div class="meta">חניה ב־Fântâna lui Botorog, כ־5 ק״מ מזרנשט · כ־3 ק״מ הלוך־חזור, שעה וחצי עד שעתיים בקצב משפחתי. אין תשלום כניסה לקניון</div>
+        <div class="say">מסלול נהדר. מוצל ברובו המוחלט, הליכה קלילה יחסית — ההפך הגמור מהחום שבחוץ.</div>
+      </div></div>
+      <div class="line"><span class="kind">אטרקציה</span><div class="body">
+        <div class="ttl"><a href="https://www.google.com/maps/search/?api=1&query=Bran%20Castle%20Bran%20Romania" target="_blank">טירת בראן</a></div>
+        <div class="meta">90 ליי למבוגר · חדר העינויים בתוספת 20 ליי — שילמנו 5 כניסות ועוד 3 לחדר העינויים</div>
+        <div class="say">לא להיט גדול. אין הרבה מה לראות בטירה עצמה, והמעבר בתוכה לא נוח. סביבת הטירה דווקא די מרשימה — אבל למרות הקושי התפיסתי, בהחלט אפשר לוותר.</div>
+      </div><span class="price">510 RON<em>≈ ₪347</em></span></div>
+    </div>
+  </div>
+
+  <div class="day">
+    <div class="day-h"><span class="dt">6.8</span><span class="ti">פארק אתגרים</span><span class="loc">ברשוב</span></div>
+    <div class="day-b">
+      <div class="line"><span class="kind">אטרקציה</span><div class="body">
+        <div class="ttl"><a href="https://www.parc-aventura.ro/ro/tarife" target="_blank">Parc Aventura Brașov</a><span class="who">הילדים</span></div>
+        <div class="meta">Str. Paltinului 16 bis · 16 מסלולים לפי גיל וגובה, מערכת ריתום רציף. פתוח 10:00–19:00, הקופה נסגרת ב־18:00 · ילד 4–11: 115 ליי לשעתיים, מגיל 12: 125 · מלווה שלא משתתף: 5 ליי בלבד · כפפות נקנות בקופה בנפרד</div>
+        <div class="say">סרטון ההדרכה בכניסה מוקרן גם בעברית — הפתעה נעימה, והילדים הבינו הכל. תכננו שלוש עד ארבע שעות.</div>
+      </div></div>
+      <div class="line"><span class="kind eat">ארוחה</span><div class="body"><div class="ttl"><a href="https://magnoliacenter.ro/food-court/" target="_blank">Hall of Food</a>, קניון Magnolia</div><div class="meta">חזרנו לכאן בצהריים בפעם השנייה. אותה המלצה</div></div></div>
+    </div>
+  </div>
+
+  <div class="day">
+    <div class="day-h"><span class="dt">7.8</span><span class="ti">סוסים, רכבל ובאולינג</span><span class="loc">זרנשט · פויאנה ברשוב</span></div>
+    <div class="day-b">
+      <div class="line"><span class="kind">אטרקציה</span><div class="body">
+        <div class="ttl"><a href="https://www.google.com/maps/search/Popasul%20Craiului/@45.57347869873047,25.21959114074707,17z?hl=en" target="_blank">Popasul Craiului</a> — רכיבה על סוסים<span class="who">3 ילדים</span></div>
+        <div class="meta">זרנשט, למרגלות פיאטרה קריאולוי · 100 ליי לילד לחצי שעה</div>
+        <div class="say">ההפתעה של הטיול. נוף הררי אמיתי, סוסים רגועים, מתאים גם למי שמעולם לא רכב.</div>
+      </div><span class="price">300 RON<em>≈ ₪204</em></span></div>
+      <div class="line"><span class="kind">אטרקציה</span><div class="body">
+        <div class="ttl"><a href="https://maps.app.goo.gl/PtyEWJ5Gc4dPFuRb6" target="_blank">Telegondola Postăvarul</a></div>
+        <div class="meta">פויאנה ברשוב · עלינו חמישה, ירדו ברכבל רק שלושה</div>
+        <div class="say">מאוד לא מומלץ לרדת ברגל. קנו כרטיס הלוך־חזור לכולם ותחסכו לעצמכם ירידה ארוכה ומעייפת שלא שווה את החיסכון.</div>
+      </div><span class="price">155 RON<em>≈ ₪105</em></span></div>
+    </div>
+  </div>
+
+  <div class="day">
+    <div class="day-h"><span class="dt">8.8</span><span class="ti">דובים בבוקר, עיר עתיקה אחר כך</span><span class="loc">זרנשט · ברשוב</span></div>
+    <div class="day-b">
+      <div class="line"><span class="kind">אטרקציה</span><div class="body">
+        <div class="ttl"><a href="https://millionsoffriends.org/en/amp-libearty/visit-the-sanctuary/" target="_blank">שמורת הדובים ליברטי</a>, זרנשט</div>
+        <div class="meta">69 הקטר של יער אלונים, מעל 130 דובים חומים · 95 ליי מבוגר, 50 ילד · ג׳–א׳ בלבד, סיורים ב־09:45 וב־11:15, כשעה ורבע · <strong>חובה להזמין מראש</strong> באתר, המכסה מוגבלת. לא מכניסים ילדים מתחת לגיל 5</div>
+        <div class="say">מצד אחד לא קל לשמוע את סיפורי ההתעללות שעברו הדובים שניצלו והגיעו לשמורה. מצד שני — לפגוש אותם מקרוב ולראות את תנאי המחייה שלהם היום, זו חוויה שאין שנייה לה.</div>
+      </div></div>
+      <div class="line"><span class="kind eat">ארוחה</span><div class="body">
+        <div class="ttl"><a href="https://www.google.com/maps/search/?api=1&query=Brunch%20House%20Pia%C8%9Ba%20Sfatului%2027%20Bra%C8%99ov" target="_blank">Brunch House</a></div>
+        <div class="meta">Piața Sfatului 27, על הכיכר המרכזית · 08:00–16:00, בראנץ׳ כל היום</div>
+        <div class="say">ספקטקולרי. אם יש מקום אחד לאכול בו בברשוב — זה הוא.</div>
+      </div><span class="price">733 RON<em>≈ ₪498</em></span></div>
+      <div class="line"><span class="kind">אטרקציה</span><div class="body">
+        <div class="ttl">סיור עצמאי בעיר העתיקה של ברשוב</div>
+        <div class="meta">מהכיכר המרכזית — הכל במרחק הליכה קצר</div>
+        <div class="say">מומלץ להקדיש כמה שעות. הכל קרוב מאוד, ואפשר לפצל — אנחנו ניצלנו את הזמן להסתפר, וגם זה היה מוצלח מאוד.</div>
+      </div></div>
+      <div class="line"><span class="kind">אטרקציה</span><div class="body"><div class="ttl"><a href="https://www.google.com/maps/search/?api=1&query=Carturesti%20Brasov" target="_blank">Cărturești</a></div><div class="meta">חנות הספרים היפה של רומניה · מבחר יחסית גדול בספרים באנגלית — קנינו כמה</div></div></div>
+    </div>
+  </div>
+
+  <div class="day">
+    <div class="day-h"><span class="dt">9.8</span><span class="ti">מפרדיאל לבושטני לסינאיה</span><span class="loc">עמק פרהובה</span></div>
+    <div class="day-b">
+      <div class="line"><span class="kind">אטרקציה</span><div class="body">
+        <div class="ttl"><a href="https://www.predeal.ro/predeal-mountain-coaster" target="_blank">רכבת ההרים של פרדיאל</a> ורכבל קלבוצ׳ט</div>
+        <div class="meta">מסלול הקוסטר: 822 מ׳ · <strong>35 ליי לנסיעה</strong> (‎42 בשעות הערב), והמחיר הוא למזחלת — מבוגר יכול לרכוב עם ילד עד גיל 12 באותה מזחלת, ככה שנסיעה משפחתית יוצאת זולה בהרבה ממה שנדמה. פתוח 10:00–17:00 · הרכבל הלוך־חזור 100 ליי מבוגר / 50 ילד, בקיץ פועל בסופי שבוע בלבד</div>
+        <div class="say">הילדים מאוד נהנו מרכבת ההרים וביקשו לעלות שוב ושוב — כל נסיעה היא כמה דקות. בסוף כולם עלו ברכבל והתרשמו מאוד מהנוף.</div>
+      </div><span class="price">250 RON<em>≈ ₪170</em></span></div>
+      <div class="line"><span class="kind">אטרקציה</span><div class="body">
+        <div class="ttl"><a href="https://cantacuzinocastle.com/en/vizitare/" target="_blank">טירת קנטקוזינו</a>, בושטני</div>
+        <div class="meta">Str. Zamorei 1 · 85 ליי מבוגר, 45 לגילאי 13–18, 40 לגילאי 5–12 · פתוח 09:00–21:00 · תוספות: החדר הסודי 15 ליי, מוזיאון הלגו 15 ליי</div>
+        <div class="say">טירה מרשימה יותר מטירת בראן. מסודרת באופן מאוד אינסטגרמי, עם המון נקודות יפות לצילום. זו גם ״אקדמיית נברמור״ מהסדרה Wednesday של נטפליקס — מה שגם אומר תורים בקיץ, אז בואו מוקדם.</div>
+      </div><span class="price">235 RON<em>≈ ₪160</em></span></div>
+      <div class="line"><span class="kind">אטרקציה</span><div class="body"><div class="ttl"><a href="https://www.google.com/maps/search/?api=1&query=Puma%20Store%20Busteni%20Bulevardul%20Libertatii%2085" target="_blank">Puma Outlet, בושטני</a></div><div class="meta">Bd. Libertății 85, ישר על ה־DN1 · אאוטלט אמיתי, המחירים מצדיקים עצירה</div></div></div>
+      <div class="line"><span class="kind stay">לינה</span><div class="body">
+        <div class="ttl">איפה כדאי לישון בסינאיה</div>
+        <div class="say">מרכז העיר פצפון ומאוד נוח לעשות אותו ברגל, אז תישנו בתוכו. <a href="https://www.hotelsinaia.ro/" target="_blank">Hotel Sinaia</a> ממוקם במיקום אידאלי וכולל בריכה וספא. אנחנו ישנו ב־<a href="https://www.google.com/maps/search/?api=1&amp;query=Chateau%20Sinaia%20by%20Olala%20Homes" target="_blank">Chateau Sinaia by Olala Homes</a>, כמה דקות נסיעה משם, וזו הייתה טעות — ההליכה משם לא ממש אפשרית בגלל השיפועים, ובפועל היינו מבודדים.</div>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="day">
+    <div class="day-h"><span class="dt">10.8</span><span class="ti">יום ספא בסינאיה</span><span class="loc">סינאיה</span></div>
+    <div class="day-b">
+      <div class="line"><span class="kind">אטרקציה</span><div class="body">
+        <div class="ttl"><a href="https://www.hotelsinaia.ro/en/wellness/" target="_blank">Silena Mountain Spa</a>, מלון סינאיה</div>
+        <div class="meta">Bd. Carol I 8 · בריכה מחוממת, ג׳קוזי, שלוש סאונות, חדר מלח עם ספות אינפרא ואולם כושר. פתוח 09:00–21:00</div>
+        <div class="say">בילינו שם את היום. די מוצלח, אבל לא משהו יוצא דופן.</div>
+      </div><span class="price">975 RON<em>≈ ₪663</em></span></div>
+      <div class="line"><span class="kind">אטרקציה</span><div class="body">
+        <div class="ttl"><a href="https://peles.ro/en/program-si-taxe/" target="_blank">טירת פלש</a> — לא הספקנו, אבל מומלץ</div>
+        <div class="meta">כ־15 דקות הליכה במעלה ממרכז סינאיה · 100 ליי מבוגר, 25 לתלמיד וסטודנט · <strong>סגור בימי שני ושלישי</strong>, רביעי 10:00–17:00 ושאר הימים מ־09:15. כדאי לקנות כרטיסים מראש באתר, התורים באוגוסט קשים</div>
+      </div></div>
+      <div class="line"><span class="kind eat">ארוחה</span><div class="body">
+        <div class="ttl"><a href="https://www.google.com/maps/search/?api=1&query=Bistro%2027%20Bulevardul%20Carol%20I%2027%20Sinaia" target="_blank">Bistro 27</a></div>
+        <div class="meta">Bd. Carol I 27 · מטבח רומני, פתוח כל יום 10:00–22:00, על אותה שדרה כמו המלון</div>
+        <div class="say">מומלצת מאוד. אוכל מגוון מאוד ומצוין, והשירות פשוט יוצא דופן. המקום נראה צנוע מבחוץ — אל תתנו לזה להטעות.</div>
+      </div><span class="price">566 RON<em>≈ ₪385</em></span></div>
+    </div>
+  </div>
+
+  <div class="day">
+    <div class="day-h"><span class="dt">11.8</span><span class="ti">חזרה לבוקרשט</span><span class="loc">בוקרשט</span></div>
+    <div class="day-b">
+      <div class="line"><span class="kind eat">ארוחה</span><div class="body">
+        <div class="ttl"><a href="https://trickshot.ro/en/trickshot-promenada/" target="_blank">Trickshot Promenada</a> — ארוחת בוקר</div>
+        <div class="meta">Calea Floreasca 246B, על גג קניון פרומנדה</div>
+        <div class="say">ארוחת הבוקר הייתה מצוינת.</div>
+      </div><span class="price">255 RON<em>≈ ₪173</em></span></div>
+      <div class="line"><span class="kind eat">ארוחה</span><div class="body">
+        <div class="ttl"><a href="https://japanos.ro/pages/restaurante-japoneze-bucuresti" target="_blank">Japanos</a></div>
+        <div class="meta">רשת יפנית עם 4 סניפים בבוקרשט — אתניאו, אביאטורילור, דצ׳בל ופלוריאסקה</div>
+        <div class="say">ראמן וסושי מצוינים. הטרטר טונה פחות. יקרה יחסית לרומניה — אבל אם בא לכם יפני, זו הכתובת.</div>
+      </div><span class="price">478 RON<em>≈ ₪325</em></span></div>
+      <div class="line"><span class="kind eat">ארוחה</span><div class="body">
+        <div class="ttl"><a href="https://cafe.hardrock.com/bucharest/" target="_blank">Hard Rock Cafe</a><span class="who">ההורים</span></div>
+        <div class="meta">Șos. Kiseleff 32, בתוך פארק המלך מיכאי (הרסטראו) · על שפת האגם, חניה ל־80 מכוניות</div>
+        <div class="say">אוכל טוב ומנות ענקיות, אבל העיקר הוא הישיבה — המסעדה בנויה כמוזיאון, עם מוזיקת רקע כיפית וקליפים שמתנגנים. זה מוסיף המון לחוויה.</div>
+      </div><span class="price">220 RON<em>≈ ₪150</em></span></div>
+    </div>
+  </div>
+
+  <div class="day">
+    <div class="day-h"><span class="dt">12.8</span><span class="ti">סיור בעיר, קינוחים וקארטינג</span><span class="loc">בוקרשט · אוטופני</span></div>
+    <div class="day-b">
+      <div class="line"><span class="kind">אטרקציה</span><div class="body">
+        <div class="ttl"><a href="https://bucharest.walkaboutfreetours.com/" target="_blank">Walkabout Free Tours</a> — סיור העיר<span class="who">ההורים בלבד</span></div>
+        <div class="meta">נקודת מפגש בכיכר Unirii מול השעון · אנגלית כל יום ב־10:30 וב־18:00, כשעתיים. בלי תשלום מראש — משלמים טיפ בסוף לפי מה שהיה שווה לכם</div>
+        <div class="say">פתחנו את היום בסיור בלי הילדים, והיה מאוד מאוד מוצלח. המדריך אלכס עשה עבודה מצוינת.</div>
+      </div></div>
+      <div class="line"><span class="kind eat">קינוח</span><div class="body">
+        <div class="ttl"><a href="https://corinagheorghe.ro/magazin/" target="_blank">Corina Gheorghe — Fine Desserts</a></div>
+        <div class="meta">Str. C. A. Rosetti 15B · ד׳–א׳ 12:00–19:00</div>
+        <div class="say">הקינוחים שם ממש יוצאי דופן. חשוב לקחת בחשבון שהמבחר לא גדול — אבל אם אתם במרכז העיר, בהחלט שווה ביקור.</div>
+      </div></div>
+      <div class="line"><span class="kind">אטרקציה</span><div class="body">
+        <div class="ttl"><a href="https://vmaxromexpo.ro/en/" target="_blank">VMax Karting</a><span class="who">הילדים</span></div>
+        <div class="meta">מסלול קארטינג חשמלי מקורה · סבב אחד של 8 דקות. גיל מינימלי 8, גובה מינימלי 140 ס״מ</div>
+      </div><span class="price">300 RON<em>≈ ₪204</em></span></div>
+      <div class="line"><span class="kind eat">ארוחה</span><div class="body">
+        <div class="ttl"><a href="https://www.google.com/maps/search/?api=1&query=Tatu%20Bar%20%26%20Grill%20Strada%20Tufanului%202D%20Otopeni" target="_blank">Tatu Bar & Grill</a></div>
+        <div class="meta">Str. Tufanului 2D, אוטופני — ליד שדה התעופה · פיצה בטאבון וגריל</div>
+        <div class="say">הגענו לגמרי במקרה כי היינו באזור, ויצא מאוד מוצלח. אוכל טעים מאוד. שווה לזכור לערב האחרון או ליום הנחיתה.</div>
+      </div><span class="price">239 RON<em>≈ ₪163</em></span></div>
+    </div>
+  </div>
+
+  <div class="day">
+    <div class="day-h"><span class="dt">13.8</span><span class="ti">בראנץ׳, פרלמנט וארוחת ערב טובה</span><span class="loc">בוקרשט</span></div>
+    <div class="day-b">
+      <div class="line"><span class="kind eat">ארוחה</span><div class="body">
+        <div class="ttl"><a href="https://www.google.com/maps/search/?api=1&query=Mayfair%2039%20Calea%20Victoriei%2039%20Bucharest" target="_blank">Mayfair 39</a> — בראנץ׳ בוקר</div>
+        <div class="meta">Calea Victoriei 39 · פתוח 10:00–24:00, הזמנות בדי־אם באינסטגרם</div>
+        <div class="say">מאוד אינסטגרמית, ובצדק — בראנצ׳ים מטורפים שמוגשים לאורך כל היום, וטעים מאוד. פנקייקים יפניים, פרנץ׳ טוסט, מאצ׳ה.</div>
+      </div><span class="price">288 RON<em>≈ ₪196</em></span></div>
+      <div class="line"><span class="kind">אטרקציה</span><div class="body">
+        <div class="ttl"><a href="https://cic.cdep.ro/vizitare" target="_blank">סיור בארמון הפרלמנט</a></div>
+        <div class="meta">כניסת מבקרים ברחוב Izvor 2–4 · 85 ליי מבוגר, 40 לגילאי 7–18 · <strong>חובה להזמין טלפונית לפחות 24 שעות מראש</strong> (‎+40 733 558 102), ולהביא תעודות מזהות מקוריות לכולם. פתוח 09:00–17:00, הסיור כשעה</div>
+        <div class="say">מומלץ מאוד — לנו הביקור היה מאוד מעניין. הילדים לא התעניינו והיו די עייפים אחרי בוקר של הליכה בעיר העתיקה, אז שקלו לעשות את זה בלעדיהם.</div>
+      </div></div>
+      <div class="line"><span class="kind eat">ארוחה</span><div class="body">
+        <div class="ttl"><a href="https://rawdia.ro/contact/" target="_blank">rawdia</a></div>
+        <div class="meta">Str. Puțul lui Zamfir 50–52, דורובנץ׳ · א׳–ה׳ 09:00–21:00, שבת 11:00–17:00, ראשון סגור</div>
+        <div class="say">מסעדת רואו־פוד טבעונית עם המון אפשרויות. הכל היה טעים מאוד — גם למי שלא טבעוני.</div>
+      </div><span class="price">242 RON<em>≈ ₪165</em></span></div>
+      <div class="line"><span class="kind eat">ארוחה</span><div class="body">
+        <div class="ttl"><a href="https://www.google.com/maps/search/?api=1&query=HYGGE%20Social%20Kitchen%20Calea%20Victoriei%2021%20Bucharest" target="_blank">HYGGE — Social Kitchen</a></div>
+        <div class="meta">Calea Victoriei 21 · מטבח אירופי עכשווי בעיצוב סקנדינבי</div>
+        <div class="say">מסעדה מצוינת. מנת הריזוטו והדג — נהדרות.</div>
+      </div><span class="price">417 RON<em>≈ ₪284</em></span></div>
+    </div>
+  </div>
+
+  <div class="day">
+    <div class="day-h"><span class="dt">14.8</span><span class="ti">פארק קומנה, וערב של קומוניזם ופיצה</span><span class="loc">קומנה · בוקרשט</span></div>
+    <div class="day-b">
+      <div class="line"><span class="kind">אטרקציה</span><div class="body">
+        <div class="ttl"><a href="https://casacomana.ro/parc-de-aventura/" target="_blank">Comana Natural Park</a></div>
+        <div class="meta">כ־40 ק״מ מדרום לבוקרשט, 45–60 דקות נסיעה · פארק חבלים 70 ליי לשלוש שעות, פדלים באגם 60 ליי לשעה, שייט 28 ליי · הפעילויות פועלות בעיקר בסופי שבוע, שווה לטלפן מראש</div>
+        <div class="say">עוד פנינה שגילינו די במקרה. שמורת טבע עם פארק מאוד יפה במרחק נסיעה לא גדול מהעיר. יש פארק חבלים — פחות מאתגר מזה שבברשוב אבל נחמד — רכיבה על סוסים, ואגם שאפשר להשכיר בו סירת פדלים או לעשות שייט בסופי שבוע. צמוד לפארק יש כמה מסלולי הליכה קצרים ונחמדים.</div>
+      </div></div>
+      <div class="line"><span class="kind eat">ארוחה</span><div class="body"><div class="ttl"><a href="https://cafe.hardrock.com/bucharest/" target="_blank">Hard Rock Cafe</a> — סיבוב שני<span class="who">כל המשפחה</span></div><div class="meta">חזרנו בצהריים עם הילדים, בעיקר כדי שגם הם יראו את המקום</div></div><span class="price">507 RON<em>≈ ₪345</em></span></div>
+      <div class="line"><span class="kind">אטרקציה</span><div class="body">
+        <div class="ttl"><a href="https://bucharest.walkaboutfreetours.com/" target="_blank">Walkabout Free Tours</a> — סיור התקופה הקומוניסטית<span class="who">ההורים בלבד</span></div>
+        <div class="say">סיור מרתק. המדריך דניאל היה מאוד ידען ושיתף בהמון אינפורמציה מעניינת. אם עושים רק סיור אחד בבוקרשט — קשה לבחור בין זה לבין סיור העיר, אז עשינו את שניהם.</div>
+      </div></div>
+      <div class="line"><span class="kind eat">ארוחה</span><div class="body">
+        <div class="ttl"><a href="https://www.google.com/maps/search/?api=1&query=AveForchetta%20Strada%20Matei%20Millo%205%20Bucharest" target="_blank">AveForchetta</a></div>
+        <div class="meta">Str. Matei Millo 5 · 4.9 בגוגל מתוך כ־12,500 ביקורות. פיצה בבצק בהתססה ארוכה, פסטה טרייה, צ׳יזקייק</div>
+        <div class="say">הדירוג הכי גבוה שראיתי אי פעם ביחס לכמות המדרגים — ולגמרי בצדק. מומלצת מאוד. הגענו לכאן ישר אחרי הסיור, וזה סגר ערב מושלם.</div>
+      </div><span class="price">236 RON<em>≈ ₪160</em></span></div>
+    </div>
+  </div>
+
+  <div class="day">
+    <div class="day-h"><span class="dt">15.8</span><span class="ti">יום אחרון וטיסה</span><span class="loc">בוקרשט → תל אביב</span></div>
+    <div class="day-b">
+      <div class="line"><span class="kind">אטרקציה</span><div class="body">
+        <div class="ttl"><a href="https://ramispa.ro/en/" target="_blank">RaMi Spa</a><span class="who">ההורים</span></div>
+        <div class="meta">Str. George Călinescu 44A · עיסוי באלינזי אותנטי עם מטפלים אינדונזים, שני עיסויים של 60 דקות</div>
+        <div class="say">מאוד, מאוד מומלץ. סגירה מושלמת לטיול.</div>
+      </div><span class="price">546 RON<em>≈ ₪371</em></span></div>
+      <div class="line"><span class="kind">אטרקציה</span><div class="body">
+        <div class="ttl"><a href="https://vrstudio.ro/en/" target="_blank">Gateway VR Studio</a><span class="who">3 מתוכנו</span></div>
+        <div class="meta">Str. Izbiceni 117–119, מרכז Cube · חדרי בריחה ב־VR, זירת free-roam, 4 סימולטורי מרוצים. ד׳–ו׳ 14:00–22:00, סופ״ש מ־10:00. שני־שלישי סגור</div>
+        <div class="say">הדבר הכי טוב שעשינו ביום האחרון. תזמנו הזמנה מראש.</div>
+      </div><span class="price">387 RON<em>≈ ₪263</em></span></div>
+      <div class="alert"><b>לפני שאתם קונים אוכל בשדה:</b> אין למה לצפות בנמל התעופה אוטופני. האוכל יקר מאוד והמגוון לא גדול — עדיף לאכול לפני שמגיעים, או להביא משהו.</div>
+    </div>
+  </div>
+</section>
+
+<!-- EAT -->
+<section id="eat">
+  <h2>איפה לאכול — הרשימה המסוננת</h2>
+  <p class="lede">אכלנו בעשרים מסעדות. אלה העשר שהייתי חוזר אליהן.</p>
+  <div class="picks">
+    <div class="pick"><div class="nm"><a href="https://www.google.com/maps/search/?api=1&query=AveForchetta%20Strada%20Matei%20Millo%205%20Bucharest" target="_blank">AveForchetta</a></div><div class="ct">בוקרשט · איטלקי · Str. Matei Millo 5</div><p>הדירוג הכי גבוה שראיתי ביחס לכמות המדרגים, ולגמרי בצדק. אם יש מקום אחד — זה הוא.</p></div>
+    <div class="pick"><div class="nm"><a href="https://www.google.com/maps/search/?api=1&query=Brunch%20House%20Pia%C8%9Ba%20Sfatului%2027%20Bra%C8%99ov" target="_blank">Brunch House</a></div><div class="ct">ברשוב · בראנץ׳ · Piața Sfatului 27</div><p>ספקטקולרי. על הכיכר המרכזית, פתוח 08:00–16:00.</p></div>
+    <div class="pick"><div class="nm"><a href="https://www.google.com/maps/search/?api=1&query=Bistro%2027%20Bulevardul%20Carol%20I%2027%20Sinaia" target="_blank">Bistro 27</a></div><div class="ct">סינאיה · רומני · Bd. Carol I 27</div><p>אוכל מגוון ומצוין ושירות יוצא דופן. הכתובת לארוחה בסינאיה.</p></div>
+    <div class="pick"><div class="nm"><a href="https://www.google.com/maps/search/?api=1&query=Restaurant%20Allucinante%20Calea%2013%20Septembrie%2085%20Bucharest" target="_blank">Allucinante</a></div><div class="ct">בוקרשט · איטלקי־ים תיכוני</div><p>קולינריה ברמה גבוהה מאוד. ערב ראשון מצוין.</p></div>
+    <div class="pick"><div class="nm"><a href="https://www.google.com/maps/search/?api=1&query=Golden%20Blitz%20Strada%20Razoare%2023%20Bucharest" target="_blank">Golden Blitz</a></div><div class="ct">בוקרשט · סטייקהאוס · Str. Răzoare 23</div><p>ברמה גבוהה מאוד, יחסית יקרה לרומניה. גינה, מוזיקה חיה, חניה חופשית.</p></div>
+    <div class="pick"><div class="nm"><a href="https://www.google.com/maps/search/?api=1&query=HYGGE%20Social%20Kitchen%20Calea%20Victoriei%2021%20Bucharest" target="_blank">HYGGE</a></div><div class="ct">בוקרשט · אירופי עכשווי · Calea Victoriei 21</div><p>מצוינת. הריזוטו והדג נהדרים.</p></div>
+    <div class="pick"><div class="nm"><a href="https://www.google.com/maps/search/?api=1&query=Mayfair%2039%20Calea%20Victoriei%2039%20Bucharest" target="_blank">Mayfair 39</a></div><div class="ct">בוקרשט · בראנץ׳ כל היום · Calea Victoriei 39</div><p>אינסטגרמית מאוד, בראנצ׳ים מטורפים, וטעים באמת. הזמנות בדי־אם.</p></div>
+    <div class="pick"><div class="nm"><a href="https://rawdia.ro/contact/" target="_blank">rawdia</a></div><div class="ct">בוקרשט · רואו־פוד טבעוני · דורובנץ׳</div><p>המון אפשרויות, הכל טעים מאוד. סגור בראשון.</p></div>
+    <div class="pick"><div class="nm"><a href="https://cafe.hardrock.com/bucharest/" target="_blank">Hard Rock Cafe</a></div><div class="ct">בוקרשט · אמריקאי · פארק הרסטראו</div><p>אוכל טוב ומנות ענקיות, אבל באים בשביל החוויה: מוזיאון, מוזיקה וקליפים. חזרנו פעמיים.</p></div>
+    <div class="pick"><div class="nm"><a href="https://www.google.com/maps/search/?api=1&query=Tatu%20Bar%20%26%20Grill%20Strada%20Tufanului%202D%20Otopeni" target="_blank">Tatu Bar &amp; Grill</a></div><div class="ct">אוטופני · גריל ופיצה · ליד שדה התעופה</div><p>מצאנו במקרה ויצא מוצלח מאוד. מושלם ליום נחיתה או המראה.</p></div>
+  </div>
+  <div class="skip" style="margin-top:16px"><b>ולארוחת צהריים בברשוב:</b> <a href="https://magnoliacenter.ro/food-court/" target="_blank">Hall of Food</a> בקניון Magnolia, Str. Crișului 18 — פוד קורט קטן עם מגוון גדול של דוכנים. חזרנו לשם פעמיים וכל מה שניסינו היה מצוין.</div>
+</section>
+
+<!-- SWEET -->
+<section id="sweet">
+  <h2>קינוחים</h2>
+  <p class="lede">שתי הראשונות הן מהטיול שלנו. השאר הן הכתובות המובילות בבוקרשט, למי שרוצה להרחיב.</p>
+  <table>
+    <thead><tr><th>מקום</th><th>מה שווה שם</th><th>כתובת</th></tr></thead>
+    <tbody>
+      <tr><td><a href="https://www.google.com/maps/search/?api=1&query=Cookie%20Beacon%20Strada%20General%20Christian%20Tell%201-3%20Bucharest" target="_blank">Cookie Beacon</a> <em>(אמזיי)</em></td><td>חזרנו אליו פעמיים — פעם לבראנצ׳ים הנהדרים ופעם לעוגיות יוצאות הדופן. בלי הזמנות, פשוט מגיעים</td><td>Str. General Christian Tell 1–3 · 09:00–18:00</td></tr>
+      <tr><td><a href="https://corinagheorghe.ro/magazin/" target="_blank">Corina Gheorghe</a></td><td>קינוחים ממש יוצאי דופן, בטכניקה צרפתית. המבחר לא גדול — אבל אם אתם במרכז, שווה ביקור</td><td>Str. C. A. Rosetti 15B · ד׳–א׳ 12:00–19:00</td></tr>
+      <tr><td><a href="https://www.google.com/maps/search/?api=1&query=French%20Revolution%20Strada%20Constantin%20Esarcu%201%20Bucharest" target="_blank">French Revolution</a></td><td>34 סוגי אקלרים, מתכונים צרפתיים ורכיבים טבעיים</td><td>Str. Constantin Esarcu 1, ליד האתניאום</td></tr>
+      <tr><td><a href="https://www.google.com/maps/search/?api=1&query=Zexe%20Braserie%20Bulevardul%20Aviatorilor%2065%20Bucharest" target="_blank">Zexe Braserie</a></td><td>המאפה הרומני המסורתי בגרסה הכי טובה — קוזונק ומתכונים מהמאה ה־19</td><td>Bd. Aviatorilor 65</td></tr>
+      <tr><td><a href="https://www.google.com/maps/search/?api=1&query=Casa%20Capsa%20Calea%20Victoriei%2036%20Bucharest" target="_blank">Casa Capșa</a></td><td>בית קפה־קונדיטוריה מ־1852 — באים גם בשביל החלל עצמו</td><td>Calea Victoriei 36</td></tr>
+      <tr><td><a href="https://www.google.com/maps/search/?api=1&query=Mara%20Mura%20Strada%20Benjamin%20Franklin%205%20Bucharest" target="_blank">Mara Mura</a></td><td>המבחר הכי רחב והכי ידידותי למשפחות — טארטים, שו ועוגות</td><td>Str. Benjamin Franklin 5 · וגם Str. Doamnei 15</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- DO -->
+<section id="do">
+  <h2>מחירי אטרקציות</h2>
+  <p class="lede">מחירים רשמיים נכון לאוגוסט 2026, בליי רומני. ההמרה לשקלים לפי ‎1 ליי ≈ ‎0.68 ₪ — שער אוגוסט 2026, לצורך אומדן בלבד.</p>
+  <table>
+    <thead><tr><th>אטרקציה</th><th>איפה</th><th>מחיר</th><th>הערה</th></tr></thead>
+    <tbody>
+      <tr><td><a href="https://millionsoffriends.org/en/amp-libearty/visit-the-sanctuary/" target="_blank">שמורת הדובים ליברטי</a></td><td>זרנשט</td><td class="n">95 / 50<em>≈ ₪64 / 34</em></td><td>מבוגר / ילד · חובה להזמין מראש, סגור בשני</td></tr>
+      <tr><td><a href="https://peles.ro/en/program-si-taxe/" target="_blank">טירת פלש</a></td><td>סינאיה</td><td class="n">100 / 25<em>≈ ₪67 / 17</em></td><td>מבוגר / תלמיד · סגור שני ושלישי</td></tr>
+      <tr><td><a href="https://cic.cdep.ro/vizitare" target="_blank">ארמון הפרלמנט</a></td><td>בוקרשט</td><td class="n">85 / 40<em>≈ ₪57 / 27</em></td><td>מבוגר / ילד 7–18 · הזמנה טלפונית 24 שעות מראש</td></tr>
+      <tr><td><a href="https://cantacuzinocastle.com/en/vizitare/" target="_blank">טירת קנטקוזינו</a></td><td>בושטני</td><td class="n">85 / 40<em>≈ ₪57 / 27</em></td><td>מבוגר / ילד 5–12 · מרשימה יותר מבראן</td></tr>
+      <tr><td><a href="https://www.paradisulacvatic.ro/" target="_blank">Aquatic Paradise</a></td><td>ברשוב</td><td class="n">75<em>≈ ₪50</em></td><td>3 שעות במחיר מלא · יש תעריף ילד ותעריף סטודנט</td></tr>
+      <tr><td><a href="https://www.google.com/maps/search/?api=1&query=Bran%20Castle%20Bran%20Romania" target="_blank">טירת בראן</a></td><td>בראן</td><td class="n">90 +20<em>≈ ₪60 +13</em></td><td>אפשר לוותר · חדר העינויים בתוספת</td></tr>
+      <tr><td><a href="https://www.parc-aventura.ro/ro/tarife" target="_blank">Parc Aventura</a></td><td>ברשוב</td><td class="n">115 / 125<em>≈ ₪77 / 84</em></td><td>ילד 4–11 / מגיל 12 · מלווה 5 ליי בלבד</td></tr>
+      <tr><td><a href="https://www.google.com/maps/search/?api=1&query=Museum%20of%20Senses%20AFI%20Cotroceni%20Bucuresti" target="_blank">Museum of Senses</a></td><td>AFI, בוקרשט</td><td class="n">75 / 60<em>≈ ₪50 / 40</em></td><td>מחיר סופ״ש · משפחתי 2+2 ב־230</td></tr>
+      <tr><td><a href="https://casacomana.ro/parc-de-aventura/" target="_blank">פארק קומנה</a></td><td>קומנה</td><td class="n">70<em>≈ ₪47</em></td><td>פארק חבלים ל־3 שעות · פדלים 60 לשעה</td></tr>
+      <tr><td><a href="https://www.google.com/maps/search/?api=1&query=Salina%20Slanic%20Prahova" target="_blank">מכרה המלח סלניק</a></td><td>סלניק פרהובה</td><td class="n">60 / 45<em>≈ ₪40 / 30</em></td><td>מבוגר / ילד · פעילויות בפנים בתשלום נפרד</td></tr>
+      <tr><td><a href="https://www.planetariu.ro/" target="_blank">Supernova Planetarium</a></td><td>בתוך המכרה</td><td class="n">45 / 35<em>≈ ₪30 / 23</em></td><td>מבוגר / ילד</td></tr>
+      <tr><td><a href="https://www.teleferic.ro/tarife/" target="_blank">רכבל קלבוצ׳ט</a></td><td>פרדיאל</td><td class="n">100 / 50<em>≈ ₪67 / 34</em></td><td>הלוך־חזור · בקיץ סופ״ש בלבד</td></tr>
+      <tr><td><a href="https://www.predeal.ro/predeal-mountain-coaster" target="_blank">רכבת ההרים</a></td><td>פרדיאל</td><td class="n">35<em>≈ ₪23</em></td><td>למזחלת — מבוגר + ילד עד 12 יחד · 42 בערב</td></tr>
+      <tr><td><a href="https://www.google.com/maps/search/Popasul%20Craiului/@45.57347869873047,25.21959114074707,17z?hl=en" target="_blank">רכיבה על סוסים</a></td><td>זרנשט</td><td class="n">100<em>≈ ₪67</em></td><td>לילד, לחצי שעה</td></tr>
+      <tr><td><a href="https://vrstudio.ro/en/" target="_blank">Gateway VR Studio</a></td><td>בוקרשט</td><td class="n">387<em>≈ ₪259</em></td><td>שולם לשלושה · סגור שני ושלישי</td></tr>
+      <tr><td><a href="https://vmaxromexpo.ro/en/" target="_blank">VMax קארטינג</a></td><td>בוקרשט</td><td class="n">300<em>≈ ₪201</em></td><td>הילדים, סבב אחד של 8 דקות</td></tr>
+      <tr><td><a href="https://bucharest.walkaboutfreetours.com/" target="_blank">Walkabout Free Tours</a></td><td>בוקרשט</td><td class="n">טיפ</td><td>בלי תשלום מראש · הנורמה 40–60 ליי לאדם</td></tr>
+      <tr><td><a href="https://maps.app.goo.gl/ThukRV5Zmuvz4FmJ9" target="_blank">קניון זרנשטי</a></td><td>זרנשט</td><td class="n">חינם</td><td>אגרת פארק לאומי סמלית מגיל 14</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- TIPS -->
+<section id="tips">
+  <h2>מה הייתי אומר למי שמתכנן עכשיו</h2>
+  <div class="tips">
+    <div class="tip"><h4>רכב זה חובה</h4><p>כל מה שמעניין בהרים מפוזר בין כפרים. בלי רכב מוותרים על זרנשט, פויאנה מארולוי ורוב הרכבלים.</p></div>
+    <div class="tip"><h4>שלושה בסיסים, לא שמונה</h4><p>לילה־לילה בעיר אחרת הורס טיול עם ילדים. בוקרשט בהתחלה ובסוף, ובאמצע בית אחד בהרים שממנו יוצאים כל יום.</p></div>
+    <div class="tip" style="border-inline-start:4px solid var(--red)"><h4 style="color:var(--red)">חייבים הזמנה מראש</h4><p>שמורת הדובים — באתר, המכסה נגמרת. ארמון הפרלמנט — בטלפון, לפחות 24 שעות קודם, ועם תעודות מזהות מקוריות לכולם.</p></div>
+    <div class="tip"><h4>אם צריך לבחור טירה</h4><p>קנטקוזינו בבושטני מרשימה יותר מבראן, ומצולמת הרבה יותר יפה. ופלש בסינאיה סגורה בימי שני ושלישי — אל תיפלו בזה.</p></div>
+    <div class="tip"><h4>קחו מזומן בליי</h4><p>דוכנים, חניות ותוספות בתוך אתרים — כולל הפעילויות במכרה המלח — לא תמיד מקבלים כרטיס.</p></div>
+    <div class="tip"><h4>שני סיורים חינם, לא אחד</h4><p>Walkabout מריצים סיור עיר וסיור על התקופה הקומוניסטית. שניהם מצוינים, שניהם בלי הילדים.</p></div>
+    <div class="tip"><h4>ימים ממוזגים לגיבוי</h4><p>אוגוסט חם. AFI קוטרוצ׳ן, מכרה המלח וקניון זרנשטי המוצל הצילו כמה ימים שבהם היה פשוט יותר מדי שמש.</p></div>
+    <div class="tip"><h4>אאוטלטים על הדרך</h4><p>Puma בבושטני ואדידס באוטופני — שניהם ישר על הכביש, מחירים אמיתיים. תכננו עצירה, לא תחפשו קניון.</p></div>
+    <div class="tip"><h4>eSIM לפני הנחיתה</h4><p>קנינו חבילות Airalo מראש — נחתנו עם קליטה ובלי לחפש חנות סלולר, בעלות זניחה.</p></div>
+  </div>
+</section>
+
+<footer>
+  <strong>המסלול הזה נוסע בפועל.</strong> כל מקום ברשימה ביקרנו בו בין 31 ביולי ל־15 באוגוסט 2026, וכל מחיר הוא מה ששולם בקופה או מה שמפורסם באתר הרשמי.
+  שעות פתיחה ומחירים משתנים — שווה לוודא לפני שנוסעים. סכומי השקלים הם אומדן לפי ‎0.68 ₪ לליי.<br>
+  אוגוסט 2026
+</footer>
+
+</div>
+</body>
+</html>
