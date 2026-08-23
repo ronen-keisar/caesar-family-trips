@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>טיול משפחתי בקוריאה, טאיוואן וורשה</title>
+<meta name="description" content="מסלול אמיתי של 22 ימים בקוריאה הדרומית, טאיוואן וורשה, ספטמבר–אוקטובר 2025. מה עשינו, איפה אכלנו ומה מומלץ.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Taegukgi: blue / red / black on white */
+  --navy:#0B2A63;      /* deep flag blue — brand navy */
+  --blue:#0047A0;      /* flag blue */
+  --red:#CD2E3A;       /* flag red — accents and fills */
+  --ink:#0F172A;
+  --s50:#F8FAFC; --s100:#F1F5F9; --s200:#E2E8F0; --muted:#64748B;
+  --f:'Assistant',Arial,Helvetica,sans-serif;
+}
+.taegeuk{height:6px;display:flex}
+.taegeuk i{flex:1}
+.taegeuk i:nth-child(1){background:#CD2E3A}
+.taegeuk i:nth-child(2){background:#0047A0}
+.taegeuk i:nth-child(3){background:#0F172A}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font-family:var(--f);font-size:16px;line-height:1.7}
+.wrap{max-width:900px;margin:0 auto;padding:0 22px 80px}
+
+/* hero */
+.hero{background:var(--navy);color:#fff;padding:54px 22px 46px}
+.hero-in{max-width:900px;margin:0 auto}
+.hero h1{font-weight:700;font-size:35px;line-height:1.2;margin:0 0 10px;letter-spacing:-.01em}
+.hero .motto{font-weight:400;font-size:16.5px;color:#C7D2E8;margin:0 0 24px}
+.rule{height:4px;width:84px;border-radius:2px;margin-bottom:24px;display:flex;overflow:hidden}
+.rule i{flex:1}
+.rule i:nth-child(1){background:#CD2E3A}
+.rule i:nth-child(2){background:#0047A0}
+.hero p{color:#DCE3F0;font-size:15.5px;max-width:64ch;margin:0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:1px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.18);border-radius:12px;overflow:hidden;margin-top:30px}
+.stat{background:var(--navy);padding:14px 16px}
+.stat .v{font-weight:700;font-size:23px;color:#fff;line-height:1.2}
+.stat .l{font-size:12px;color:#A9BAD9}
+
+/* nav */
+nav.jump{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--s200);padding:11px 0;margin-bottom:38px}
+nav.jump .in{max-width:900px;margin:0 auto;padding:0 22px;display:flex;gap:7px;flex-wrap:wrap}
+nav.jump a{font-size:13.5px;text-decoration:none;color:var(--navy);background:var(--s100);border-radius:20px;padding:4px 13px;font-weight:600;white-space:nowrap}
+nav.jump a:hover{background:var(--s200)}
+
+section{margin-bottom:54px;scroll-margin-top:64px}
+h2{font-weight:700;color:var(--navy);font-size:26px;margin:0 0 6px;letter-spacing:-.01em}
+h2 + .lede{color:#475569;font-size:15px;margin:0 0 22px;max-width:66ch}
+
+/* route */
+.route{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:14px}
+.leg{background:var(--s100);border:1px solid var(--s200);border-radius:12px;padding:15px 17px;position:relative}
+.leg::before{content:"";position:absolute;top:0;right:0;left:0;height:3px;background:var(--red);border-radius:12px 12px 0 0}
+.leg .n{font-size:11.5px;color:var(--muted);font-weight:600;letter-spacing:.04em;margin-bottom:2px}
+.leg .t{font-weight:700;color:var(--navy);font-size:17px}
+.leg .d{font-size:13.5px;color:#475569;margin-top:3px;line-height:1.55}
+.leg .book{margin-top:8px;font-size:13px}
+.leg .book a{color:var(--blue);text-decoration:none;font-weight:600}
+.leg .book a:hover{text-decoration:underline}
+.flights{display:grid;gap:9px;margin-bottom:14px}
+.fl{display:flex;align-items:center;gap:14px;background:var(--s50);border:1px solid var(--s200);border-radius:11px;padding:11px 15px;flex-wrap:wrap}
+.fl .d{font-weight:700;color:var(--navy);font-size:13.5px;min-width:46px;flex-shrink:0}
+.fl .pair{display:flex;align-items:center;gap:10px;flex:1;min-width:230px}
+.fl .ap{text-align:center;min-width:62px}
+.fl .ap b{display:block;font-size:16px;color:var(--navy);letter-spacing:.04em;line-height:1.25}
+.fl .ap span{display:block;font-size:11.5px;color:var(--muted)}
+.fl .path{flex:1;height:2px;background:var(--s200);position:relative;min-width:44px}
+.fl .path .pl{position:absolute;top:-10px;left:50%;transform:translateX(-50%) scaleX(-1);color:var(--red);font-size:14px;line-height:1;background:var(--s50);padding:0 6px}
+.fl .info{font-size:12.5px;color:var(--muted);flex-basis:210px;flex-grow:1}
+@media (max-width:600px){.fl .info{flex-basis:100%}}
+.drive{font-size:14px;color:#475569;background:var(--s50);border:1px dashed var(--s200);border-radius:9px;padding:11px 15px}
+
+/* day */
+.day{border:1px solid var(--s200);border-radius:13px;overflow:hidden;margin-bottom:16px}
+.day-h{background:var(--s100);padding:13px 18px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--s200)}
+.day-h .dt{font-weight:700;color:var(--navy);font-size:15.5px;white-space:nowrap}
+.day-h .ti{font-weight:600;font-size:16px}
+.day-h .loc{font-size:12.5px;color:var(--muted);margin-inline-start:auto;white-space:nowrap}
+.day-b{padding:15px 18px 17px}
+.line{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--s200);align-items:flex-start}
+.line:last-child{border-bottom:0;padding-bottom:0}
+.line:first-child{padding-top:0}
+.kind{font-size:11px;font-weight:700;color:#fff;background:var(--blue);border-radius:4px;padding:2px 7px;white-space:nowrap;margin-top:5px;flex-shrink:0;min-width:64px;text-align:center}
+.kind.eat{background:var(--red)}
+.kind.stay{background:var(--ink)}
+.kind.move{background:var(--muted)}
+.kind.shop{background:#7C3AED}
+.line .body{flex:1;min-width:0}
+.line .ttl{font-weight:600;font-size:16px}
+.line .ttl a{color:var(--navy);text-decoration:none;border-bottom:1px solid var(--s200)}
+.line .ttl a:hover{border-bottom-color:var(--red)}
+.line .meta{font-size:13.5px;color:var(--muted);margin-top:1px;line-height:1.55}
+.line .book{margin-top:6px;font-size:13.5px}
+.line .book a{color:var(--blue);text-decoration:none;font-weight:600;border-bottom:1px solid var(--s200)}
+.line .book a:hover{border-bottom-color:var(--red)}
+.line .say{font-size:15px;color:#334155;margin-top:6px;padding-inline-start:12px;border-inline-start:3px solid var(--red)}
+.price{font-weight:700;font-size:13.5px;color:var(--navy);white-space:nowrap;max-width:36%;font-variant-numeric:tabular-nums;flex-shrink:0;margin-top:3px;text-align:start;line-height:1.35}
+.price em{display:block;font-style:normal;font-weight:500;font-size:12px;color:var(--muted);white-space:normal}
+@media (max-width:600px){
+  section{scroll-margin-top:112px}
+  .line{flex-wrap:wrap}
+  .price{flex-basis:100%;max-width:none;white-space:normal;margin-top:7px;margin-inline-start:76px;overflow-wrap:anywhere}
+  .price em{display:inline;margin-inline-start:7px}
+  .day-h .loc{margin-inline-start:0}
+  .hero h1{font-size:28px}
+}
+td.n em{display:block;font-style:normal;font-weight:500;font-size:12.5px;color:var(--muted)}
+.skip{background:var(--s50);border:1px solid var(--s200);border-radius:9px;padding:10px 14px;font-size:14.5px;color:#334155;margin-top:10px}
+.skip b{color:var(--navy)}
+.alert{background:#fff;border:1px solid var(--s200);border-inline-start:4px solid var(--red);border-radius:9px;padding:10px 14px;font-size:14.5px;color:#334155;margin-top:10px}
+.alert b{color:var(--red)}
+
+/* picks */
+.picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(262px,1fr));gap:13px}
+.pick{border:1px solid var(--s200);border-radius:12px;padding:16px 18px;background:var(--s50)}
+.pick .nm{font-weight:700;color:var(--navy);font-size:17px;margin-bottom:1px}
+.pick .nm a{color:var(--navy);text-decoration:none}
+.pick .nm a:hover{text-decoration:underline}
+.pick .ct{font-size:12.5px;color:var(--muted);margin-bottom:8px}
+.pick p{margin:0;font-size:14.5px;color:#334155}
+
+table{width:100%;border-collapse:collapse;font-size:14.5px;border:1px solid var(--s200);border-radius:12px;overflow:hidden}
+th,td{padding:10px 13px;text-align:right;border-bottom:1px solid var(--s200);vertical-align:top}
+th{font-weight:700;color:var(--navy);font-size:13px;background:var(--s100)}
+tr:last-child td{border-bottom:0}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+td a{color:var(--navy)}
+
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(246px,1fr));gap:13px}
+.tip{border:1px solid var(--s200);border-radius:12px;padding:15px 18px}
+.tip h4{font-weight:700;color:var(--navy);font-size:15.5px;margin:0 0 5px}
+.tip p{margin:0;font-size:14.5px;color:#334155}
+
+footer{border-top:1px solid var(--s200);padding-top:20px;font-size:13.5px;color:var(--muted)}
+footer strong{color:var(--ink)}
+@media print{
+  nav.jump{display:none}
+  .hero{padding:30px 22px 26px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body,.hero,.stat,.kind,.leg,.pick,th,.taegeuk i,.rule i{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .wrap{padding-bottom:10px}
+  section{margin-bottom:26px}
+  .day{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="taegeuk"><i></i><i></i><i></i></div>
+
+<div class="hero">
+  <div class="hero-in">
+    <h1>טיול משפחתי בקוריאה, טאיוואן וורשה</h1>
+    <p class="motto">22 ימים · ספטמבר–אוקטובר 2025 · שני הורים ושלושה ילדים</p>
+    <div class="rule"><i></i><i></i></div>
+    <p>מסלול אמיתי, עם שישה בסיסי לינה ורגל טאיוואנית באמצע. כל מקום ברשימה ביקרנו בו בעצמנו, וכל המלצה כאן היא ההתרשמות שלנו, כולל המקומות שלא היו שווים את הזמן.</p>
+    <div class="stats">
+      <div class="stat"><div class="v">22</div><div class="l">ימים</div></div>
+      <div class="stat"><div class="v">6</div><div class="l">בסיסי לינה</div></div>
+      <div class="stat"><div class="v">5</div><div class="l">טיסות</div></div>
+      <div class="stat"><div class="v">91</div><div class="l">עצירות</div></div>
+    </div>
+  </div>
+</div>
+
+<nav class="jump"><div class="in">
+  <a href="../">כל המדריכים</a>
+  <a href="#route">המסלול</a>
+  <a href="#days">יום אחר יום</a>
+  <a href="#eat">איפה לאכול</a>
+  <a href="#do">מחירי אטרקציות</a>
+  <a href="#tips">טיפים</a>
+</div></nav>
+
+<div class="wrap">
+
+<section id="route">
+  <h2>המסלול בגדול</h2>
+  <p class="lede">ורשה ← סיאול ← טאיפיי ← סיאול ← הביתה. שישה בסיסי לינה, חמש טיסות, וכ־1,050 ק״מ של נסיעות קרקעיות בתוך קוריאה — בלי רכב שכור.</p>
+  <div class="route">
+    <div class="leg"><div class="n">בסיס 1</div><div class="t">ורשה · <bdi>Folk Apartment</bdi></div><div class="d">23.9 · לילה אחד<br>עצירת ביניים בדרך למזרח. יום קניות באאוטלט <bdi>Factory Ursus.</bdi></div><div class="book"><a href="https://www.booking.com/searchresults.html?ss=Folk%20Apartment%20Warsaw" target="_blank" rel="noopener">בדיקת זמינות ב־Booking.com</a></div></div><div class="leg"><div class="n">בסיס 2</div><div class="t">סאוצ׳ו, סיאול · <bdi>Daol Stay</bdi></div><div class="d">25–27.9<br>דירה בסאוצ׳ו, רבע שעה ברכבת ממיונגדונג. מרווחת אבל מתוכננת מוזר.</div><div class="book"><a href="https://www.booking.com/searchresults.html?ss=Daol%20Stay%20Seoul" target="_blank" rel="noopener">בדיקת זמינות ב־Booking.com</a></div></div><div class="leg"><div class="n">בסיס 3</div><div class="t">שינג׳ואנג, טאיפיי, טאיוואן · <bdi>Hyatt Place</bdi></div><div class="d">28.9–3.10 · 5 לילות<br>רגל טאיוואנית באמצע הטיול. מלון מצוין, קניון גדול במרחק הליכה.</div><div class="book"><a href="https://www.booking.com/searchresults.html?ss=Hyatt%20Place%20New%20Taipei%20City%20Xinzhuang" target="_blank" rel="noopener">בדיקת זמינות ב־Booking.com</a></div></div><div class="leg"><div class="n">בסיס 4</div><div class="t">פאנגיו · <bdi>Nine Tree by Parnas</bdi></div><div class="d">3–5.10 · 2 לילות<br>בסיס ליום באוורלנד, מחוץ לעיר.</div><div class="book"><a href="https://www.booking.com/searchresults.html?ss=Nine%20Tree%20by%20Parnas%20Seoul%20Pangyo" target="_blank" rel="noopener">בדיקת זמינות ב־Booking.com</a></div></div><div class="leg"><div class="n">בסיס 5</div><div class="t">מיונגדונג · <bdi>Hotel Gracery</bdi></div><div class="d">5–10.10 · 5 לילות<br>הבסיס המרכזי. מכאן יצאו ה־<bdi>DMZ,</bdi> צ׳ונצ׳ון והונגדה.</div><div class="book"><a href="https://www.booking.com/searchresults.html?ss=Hotel%20Gracery%20Seoul" target="_blank" rel="noopener">בדיקת זמינות ב־Booking.com</a></div></div><div class="leg"><div class="n">בסיס 6</div><div class="t">יונגסאן · <bdi>Stay In Itaewon</bdi></div><div class="d">10–13.10 · 3 לילות<br>שלושת הימים האחרונים, קרוב ליער סיאול ולאיתאוון.</div><div class="book"><a href="https://www.booking.com/searchresults.html?ss=Stay%20In%20Itaewon%20Seoul" target="_blank" rel="noopener">בדיקת זמינות ב־Booking.com</a></div></div>
+  </div>
+  <h3 style="font-size:16px;color:var(--navy);margin:22px 0 10px">מסלול הטיסות</h3>
+  <div class="flights">
+    <div class="fl"><div class="d">23.9</div><div class="pair"><div class="ap"><b>TLV</b><span>תל אביב</span></div><div class="path"><span class="pl">✈︎</span></div><div class="ap"><b>WAW</b><span>ורשה</span></div></div><div class="info">LOT · לילה בוורשה בדרך</div></div>
+    <div class="fl"><div class="d">24.9</div><div class="pair"><div class="ap"><b>WAW</b><span>ורשה</span></div><div class="path"><span class="pl">✈︎</span></div><div class="ap"><b>ICN</b><span>אינצ׳ון</span></div></div><div class="info">LOT · בואינג 787-9 · כ־12.5 שעות</div></div>
+    <div class="fl"><div class="d">28.9</div><div class="pair"><div class="ap"><b>ICN</b><span>אינצ׳ון</span></div><div class="path"><span class="pl">✈︎</span></div><div class="ap"><b>TPE</b><span>טאויואן</span></div></div><div class="info">יציאה ב־01:45 · כ־3 שעות</div></div>
+    <div class="fl"><div class="d">3.10</div><div class="pair"><div class="ap"><b>TPE</b><span>טאויואן</span></div><div class="path"><span class="pl">✈︎</span></div><div class="ap"><b>ICN</b><span>אינצ׳ון</span></div></div><div class="info">חזרה לקוריאה, נחיתה אחה״צ</div></div>
+    <div class="fl"><div class="d">13.10</div><div class="pair"><div class="ap"><b>ICN</b><span>אינצ׳ון 11:20</span></div><div class="path"><span class="pl">✈︎</span></div><div class="ap"><b>WAW</b><span>ורשה 17:10</span></div></div><div class="info">LO098 · בואינג 787-9</div></div>
+    <div class="fl"><div class="d">13.10</div><div class="pair"><div class="ap"><b>WAW</b><span>ורשה 23:00</span></div><div class="path"><span class="pl">✈︎</span></div><div class="ap"><b>TLV</b><span>תל אביב 03:50</span></div></div><div class="info">LO151 · בואינג 737 MAX 8</div></div>
+  </div>
+  <div class="drive" style="margin-bottom:12px">כל הטיסות ב־LOT, בכרטיס אחד שהוזמן כעשרה חודשים מראש. הדרך חזרה — אינצ׳ון עד תל אביב עם עצירה בוורשה — לוקחת 22 שעות ו־30 דקות מדלת לדלת.</div>
+  <div class="drive"><b>התניידות:</b> לא שכרנו רכב. למשפחה של חמישה מונית לרוב מחייבת להתפצל, אבל ברוב המקרים התחבורה הציבורית עבדה מצוין. הנסיעות הארוכות כללו את אינצ׳ון → סיאול 60 ק״מ · סיאול → אוורלנד 25 ק״מ · סיאול → ה־DMZ 51 ק״מ · סיאול → אלפקה וורלד 111 ק״מ, ומשם 39 ק״מ לגאפיונג ו־70 ק״מ חזרה · טאיפיי → ג׳יופן 41 ק״מ.</div>
+</section>
+
+<section id="days">
+  <h2>יום אחר יום</h2>
+  <p class="lede">בימים הראשונים סבלנו מג׳ט־לג כבד — הימים התחילו מאוחר מאוד והסתיימו מאוחר מאוד. שווה לקחת את זה בחשבון בתכנון, ולא לדחוס אטרקציות בבוקר של היומיים הראשונים.</p>
+      <div class="day">
+        <div class="day-h"><span class="dt">23.9</span><span class="ti">ורשה — עצירת ביניים</span><span class="loc">ורשה</span></div>
+        <div class="day-b">
+        <div class="line"><span class="kind shop">קניות</span><div class="body"><div class="ttl"><a href="https://www.google.com/maps/search/?api=1&query=52.20144%2C20.89416&query_place_id=ChIJreu-7to0GUcRE88SiYUnPLI" target="_blank" rel="noopener"><bdi>Factory Ursus</bdi></a></div><div class="meta">אאוטלט גדול, 10 ק״מ ממערב למרכז</div><div class="say">אאוטלט טוב ומומלץ.</div></div></div>
+        <div class="line"><span class="kind eat">ארוחה</span><div class="body"><div class="ttl"><a href="https://www.google.com/maps/search/?api=1&query=Bianco%20e%20Verde%20Warsaw" target="_blank" rel="noopener"><bdi>Bianco e Verde</bdi></a></div><div class="meta">מסעדה איטלקית · ארוחת ערב</div><div class="say">הייתה ארוחה טובה, אך נראה שהמסעדה נסגרה מאז.</div></div><span class="price">294 ₪</span></div>
+        <div class="line"><span class="kind stay">לינה</span><div class="body"><div class="ttl"><a href="https://www.google.com/maps/search/?api=1&query=52.19966%2C21.04591&query_place_id=ChIJB8rsiznNHkcRPxXbZOHF2vs" target="_blank" rel="noopener"><bdi>Folk Apartment</bdi></a></div><div class="meta">פראגה, ורשה · לילה אחד</div><div class="say">תמורה טובה למחיר, מיקום טוב.</div><div class="book"><a href="https://www.booking.com/searchresults.html?ss=Folk%20Apartment%20Warsaw" target="_blank" rel="noopener">בדיקת זמינות ומחירים ב־Booking.com</a></div></div></div>
+        </div>
+      </div>
+      <div class="day">
+        <div class="day-h"><span class="dt">24.9</span><span class="ti">ורשה ← סיאול</span><span class="loc">באוויר</span></div>
+        <div class="day-b">
+        <div class="line"><span class="kind move">מעבר</span><div class="body"><div class="ttl"><bdi>LOT</bdi> · ורשה → אינצ׳ון</div><div class="meta">בואינג 787-9 · 7,727 ק״מ · כ־12.5 שעות</div></div></div>
+        </div>
+      </div>
+      <div class="day">
+        <div class="day-h"><span class="dt">25.9</span><span class="ti">נחיתה בסיאול</span><span class="loc">סיאול · סאוצ׳ו</span></div>
+        <div class="day-b">
+        <div class="line"><span class="kind move">מעבר</span><div class="body"><div class="ttl">נחיתה 07:00, הסעה לסיאול</div><div class="meta">מאינצ׳ון לסאוצ׳ו · 60 ק״מ · שעה וחצי</div></div></div>
+        <div class="line"><span class="kind stay">לינה</span><div class="body"><div class="ttl"><a href="https://www.google.com/maps/search/?api=1&query=37.48975%2C127.01093&query_place_id=ChIJC0WgNDShfDURxshrOpoFjFQ" target="_blank" rel="noopener"><bdi>Daol Stay</bdi></a></div><div class="meta">סאוצ׳ו · 25–27.9</div><div class="say">גדול ומרווח, אבל המבנה הפנימי מוזר — שתי קומות, חדר אחד בקצה הקומה השנייה ושתי מיטות במסדרון. המקלחת משולבת בשירותים וזה ממש לא נוח.</div><div class="book"><a href="https://www.booking.com/searchresults.html?ss=Daol%20Stay%20Seoul" target="_blank" rel="noopener">בדיקת זמינות ומחירים ב־Booking.com</a></div></div></div>
+        <div class="line"><span class="kind eat">ארוחה</span><div class="body"><div class="ttl"><a href="https://www.google.com/maps/search/?api=1&query=37.48152%2C126.99258&query_place_id=ChIJwcTGtOShfDUR5h4d-OXq_io" target="_blank" rel="noopener"><bdi>Nets</bdi></a></div><div class="meta">‏17 <bdi>Bangbaejungang-ro,</bdi> סאוצ׳ו</div><div class="say">ארוחת הערב הראשונה של הטיול ואחת הטובות בכולו. מקום זעיר, אבל האוכל והשירות מצוינים. שימו לב — נראה שהמסעדה נסגרה מאז.</div></div><span class="price">94,000 ₩<em>≈ ₪219</em></span></div>
+        </div>
+      </div>
+      <div class="day">
+        <div class="day-h"><span class="dt">26.9</span><span class="ti">גנגנם והנהר</span><span class="loc">סיאול</span></div>
+        <div class="day-b">
+        <div class="line"><span class="kind ">אטרקציה</span><div class="body"><div class="ttl"><a href="https://www.google.com/maps/search/?api=1&query=37.51006%2C127.06012&query_place_id=ChIJu5Gg2hWkfDURl7NN7FpFnis" target="_blank" rel="noopener"><bdi>Starfield Library, COEX</bdi></a></div><div class="meta">סמסונג-דונג · צריך לפחות שעתיים</div><div class="say">הספרייה עצמה היא האטרקציה — אטריום פתוח עם מדפי ספרים בגובה 13 מטר בתוך הקניון. הכניסה חופשית. באותם ימים התקיים בכיכר שליד הקניון פסטיבל יופי (<bdi>Gangnam Medi Tour Festa,</bdi> במסגרת פסטיבל גנגנם 25.9–3.10) — עמדות חינם לניתוח עור, ניתוח צבעים אישי, הדגמות איפור והנחות על קוסמטיקה קוריאנית.</div></div></div>
+        <div class="line"><span class="kind eat">ארוחה</span><div class="body"><div class="ttl"><a href="https://www.google.com/maps/search/?api=1&query=Gourmet494%20Shinsegae%20Gangnam" target="_blank" rel="noopener"><bdi>Gourmet494</bdi></a></div><div class="meta"><bdi>Shinsegae Gangnam</bdi> · מתחם אוכל</div><div class="say">פוד קורט מצוין שחזרנו אליו פעמיים: מגוון גדול מאוד של מנות וקינוחים, הכול טעים מאוד. יקר יחסית, אבל שווה את זה.</div></div></div>
+        <div class="line"><span class="kind ">אטרקציה</span><div class="body"><div class="ttl"><a href="https://www.google.com/maps/search/?api=1&query=37.52935%2C127.06996&query_place_id=ChIJJ2rJzH6lfDURExW5AGd7Nok" target="_blank" rel="noopener"><bdi>Ttukseom Hangang Park</bdi></a></div><div class="meta">פארק על גדות נהר ההאן</div><div class="say">הגענו בעיקר למופע הרחפנים <bdi>Seoul Drone Show,</bdi> והוא היה ספקטקולרי. המהדורה שלנו, <bdi>Night Sky Arcade,</bdi> נערכה בערב עם מופעי מוזיקה לפני ההמראה, ואז מאות רחפנים יצרו אנימציות מעל הנהר. הכניסה חינם, אבל שווה לבדוק באתר הרשמי את התאריך ושעת ההתחלה: באותו ערב המופע הוקדם בגלל מגבלות טיסה.</div></div></div>
+        </div>
+      </div>
+      <div class="day">
+        <div class="day-h"><span class="dt">27.9</span><span class="ti">מיונגדונג, ובערב לטאיפיי</span><span class="loc">סיאול → טאיפיי</span></div>
+        <div class="day-b">
+        <div class="line"><span class="kind ">אטרקציה</span><div class="body"><div class="ttl"><a href="https://www.google.com/maps/search/?api=1&query=37.56357%2C126.98362&query_place_id=ChIJEbpmM_CifDURKJZq-oh9uxo" target="_blank" rel="noopener"><bdi>NANTA Theatre</bdi> · מיונגדונג</a></div><div class="meta">מופע · כשעה וחצי</div><div class="say">מופע קומי בלי מילים, שמתרחש כולו במטבח של מסעדה: ארבעה טבחים קוצצים ירקות ומתופפים על סירים וסכינים, ובחלקים מסוימים מעלים צופים מן האולם להשתתף. בגלל שאין דיאלוג הוא עובד מצוין לכל הגילים ולדוברי כל שפה ורץ בסיאול כבר יותר מעשרים שנה. מומלץ בחום, כל המשפחה ממש נהנתה.</div></div></div>
+        <div class="line"><span class="kind move">מעבר</span><div class="body"><div class="ttl">‏21:58 יציאה לאינצ׳ון · טיסה 01:45 לטאיפיי</div><div class="meta">‏1,499 ק״מ · שלוש שעות</div></div></div>
+        </div>
+      </div>
+      <div class="day">
+        <div class="day-h"><span class="dt">28.9</span><span class="ti">נחיתה בטאיפיי</span><span class="loc">טאיפיי, טאיוואן</span></div>
+        <div class="day-b">
+        <div class="line"><span class="kind move">מעבר</span><div class="body"><div class="ttl">נחיתה בטאויואן סביב 06:30 והסעה לעיר</div><div class="meta">עצירה ראשונה באזור <bdi>Taipei 101,</bdi> אחריה הגעה למלון</div></div></div>
+        <div class="line"><span class="kind stay">לינה</span><div class="body"><div class="ttl"><a href="https://www.google.com/maps/search/?api=1&query=25.06009%2C121.45400&query_place_id=ChIJScHhvMepQjQRjWOU2XHnfrw" target="_blank" rel="noopener"><bdi>Hyatt Place New Taipei City Xinzhuang</bdi></a></div><div class="meta">‏28.9–3.10 · 5 לילות</div><div class="say">שהות מצוינת.</div><div class="book"><a href="https://www.booking.com/searchresults.html?ss=Hyatt%20Place%20New%20Taipei%20City%20Xinzhuang" target="_blank" rel="noopener">בדיקת זמינות ומחירים ב־Booking.com</a></div></div></div>
+        <div class="line"><span class="kind shop">קניות</span><div class="body"><div class="ttl"><a href="https://www.google.com/maps/search/?api=1&query=25.05963%2C121.44951&query_place_id=ChIJZcvrU1-pQjQRmj8NpFikXmI" target="_blank" rel="noopener"><bdi>Honhui Plaza</bdi></a></div><div class="meta">קניון גדול במרחק הליכה מהמלון</div><div class="say">אחרי הצ׳ק־אין אכלנו וקנינו כאן. בחירה נוחה מאוד ליום הגעה אחרי טיסת לילה.</div></div></div>
+        </div>
+      </div>
+      <div class="day">
+        <div class="day-h"><span class="dt">29.9</span><span class="ti">ג׳יופן וקניות בשין־יי</span><span class="loc">טאיפיי, טאיוואן</span></div>
+        <div class="day-b">
+        <div class="line"><span class="kind ">אטרקציה</span><div class="body"><div class="ttl"><a href="https://www.google.com/maps/search/?api=1&query=25.10981%2C121.84521&query_place_id=ChIJcZT7-hdFXTQR0qekplqCFV8" target="_blank" rel="noopener"><bdi>Jiufen Old Street</bdi></a></div><div class="meta">‏41 ק״מ צפונית־מזרחית לטאיפיי · צריך חצי יום</div><div class="say">חוויה מעולה. מזג האוויר היה חם באותו יום אז היה קצת קשה להסתובב, אבל ביקור באזור מאוד מומלץ.</div></div></div>
+        <div class="line"><span class="kind eat">ארוחה</span><div class="body"><div class="ttl"><a href="https://www.google.com/maps/search/?api=1&query=%E9%85%89%E6%99%82%E6%9A%AE%E5%85%89%20Youshi%20Twilight%20Cafe%20Jiufen" target="_blank" rel="noopener"><bdi>Youshi Twilight Cafe</bdi> · 酉時暮光</a></div><div class="meta">ג׳יופן · ליד הרחוב העתיק</div><div class="say">פנינה נסתרת קרובה לרחוב העתיק, עם נקודת תצפית יפה ממש בחוץ. בית קפה מעוצב, משקאות וקינוחים מצוינים ואווירה נעימה — מומלץ מאוד.</div></div></div>
+        <div class="line"><span class="kind ">אטרקציה</span><div class="body"><div class="ttl"><a href="https://www.google.com/maps/search/?api=1&query=25.03412%2C121.56402&query_place_id=ChIJraeA2rarQjQRPBBjyR3RxKw" target="_blank" rel="noopener"><bdi>Taipei 101</bdi></a></div><div class="meta">שין־יי</div><div class="say">התחלנו את הערב באזור המגדל וחזרנו אליו שוב מאוחר יותר. לתצפית עצמה עלינו ביום אחר.</div></div></div>
+        <div class="line"><span class="kind eat">ארוחה</span><div class="body"><div class="ttl"><a href="https://www.google.com/maps/search/?api=1&query=25.03431%2C121.56596&query_place_id=ChIJLVgF7AirQjQRYDwyA8yU1U4" target="_blank" rel="noopener"><bdi>Breeze Nan Shan</bdi></a></div><div class="meta">שין־יי · צמוד לטאיפיי 101</div><div class="say">קומפלקס הקניות המרכזי של שין־יי. אכלנו כאן ארוחת ערב מוצלחת; גם אם שם המסעדה לא נשמר, מתחם האוכל עצמו שווה עצירה.</div></div></div>
+        <div class="line"><span class="kind shop">קניות</span><div class="body"><div class="ttl"><a href="https://www.google.com/maps/search/?api=1&query=25.03660%2C121.56734&query_place_id=ChIJQcKOdbqrQjQROgrX00ZQqmo" target="_blank" rel="noopener"><bdi>Shin Kong Mitsukoshi Xinyi Place A11</bdi></a></div><div class="meta">שין־יי</div></div></div>
+        </div>
+      </div>
+      <div class="day">
+        <div class="day-h"><span class="dt">30.9</span><span class="ti">מקדש לונגשאן, באופיליאו וספא</span><span class="loc">טאיפיי, טאיוואן</span></div>
+        <div class="day-b">
+        <div class="line"><span class="kind ">אטרקציה</span><div class="body"><div class="ttl"><a href="https://www.google.com/maps/search/?api=1&query=25.03654%2C121.50131&query_place_id=ChIJN6uOnHmpQjQR1kE9hbom0KU" target="_blank" rel="noopener"><bdi>Sunny Spa</bdi></a></div><div class="meta">וואנחואה · בוקר</div><div class="say">הבנות עשו לק והבנים עשו מסאז׳ ראש — נעים ומוצלח מאוד.</div></div></div>
+        <div class="line"><span class="kind ">אטרקציה</span><div class="body"><div class="ttl"><a href="https://www.google.com/maps/search/?api=1&query=Lungshan%20Temple%20Taipei" target="_blank" rel="noopener"><bdi>Lungshan Temple</bdi></a></div><div class="meta">‏<bdi>No. 211 Guangzhou St,</bdi> וואנחואה</div><div class="say">המקדש המפורסם ביותר בטאיפיי.</div></div></div>
+        <div class="line"><span class="kind ">אטרקציה</span><div class="body"><div class="ttl"><a href="https://www.google.com/maps/search/?api=1&query=25.03684%2C121.50216&query_place_id=ChIJ3bYX0KipQjQR6Q_UrbthM_8" target="_blank" rel="noopener"><bdi>Bopiliao Historical Block</bdi></a></div><div class="meta">רחוב היסטורי משומר, במרחק הליכה מהמקדש</div></div></div>
+        <div class="line"><span class="kind eat">ארוחה</span><div class="body"><div class="ttl"><a href="https://www.google.com/maps/search/?api=1&query=Ramble%20Cafe%20Taipei" target="_blank" rel="noopener"><bdi>Ramble Cafe</bdi></a></div><div class="meta">טאיפיי · ליד לונגשאן</div><div class="say">בית קפה קטן ומומלץ מאוד בטאיפיי.</div></div></div>
+        <div class="line"><span class="kind ">אטרקציה</span><div class="body"><div class="ttl"><a href="https://www.google.com/maps/search/?api=1&query=25.06076%2C121.52549&query_place_id=ChIJ-zqrjcOpQjQRb8uYciA1WuM" target="_blank" rel="noopener"><bdi>The Village Spa</bdi></a></div><div class="meta">‏9 ק״מ צפונה מוואנחואה</div><div class="say">כאן דנה ואני עשינו מסאז׳ — נהדר.</div></div></div>
+        <div class="line"><span class="kind eat">ארוחה</span><div class="body"><div class="ttl"><a href="https://www.google.com/maps/search/?api=1&query=25.06176%2C121.52348&query_place_id=ChIJW0bYxcapQjQR-pGVTe8DnTc" target="_blank" rel="noopener"><bdi>Jiu Yanyan Skewers Izakaya</bdi></a></div><div class="meta">‏250 מטר מהספא</div><div class="say">דנה ואני העברנו כאן ערב של אוכל יפני נפלא. מומלץ מאוד.</div></div></div>
+        </div>
+      </div>
+      <div class="day">
+        <div class="day-h"><span class="dt">1.10</span><span class="ti">מירמאר וטאיפיי 101</span><span class="loc">טאיפיי, טאיוואן</span></div>
+        <div class="day-b">
+        <div class="line"><span class="kind ">אטרקציה</span><div class="body"><div class="ttl"><a href="https://www.google.com/maps/search/?api=1&query=25.08342%2C121.55746&query_place_id=ChIJkUDg4OytQjQR0bzZthSYvA4" target="_blank" rel="noopener"><bdi>Miramar Entertainment Park</bdi></a></div><div class="meta">שילין</div><div class="say">קניון עם גלגל ענק על הגג, שבו גם החלקנו על הקרח. שילוב כיפי של פעילות לילדים וקניות.</div></div></div>
+        <div class="line"><span class="kind ">אטרקציה</span><div class="body"><div class="ttl"><a href="https://www.google.com/maps/search/?api=1&query=25.03412%2C121.56402&query_place_id=ChIJraeA2rarQjQRPBBjyR3RxKw" target="_blank" rel="noopener"><bdi>Taipei 101</bdi> — תצפית</a></div><div class="meta">שין־יי</div><div class="say">עלינו לתצפית למעלה, היה ממש כיף. הרבה הזדמנויות יפות להצטלם ונוף מרשים מאוד.</div></div><span class="price">450 <bdi>TWD</bdi><em>≈ ₪48</em></span></div>
+        <div class="line"><span class="kind eat">ארוחה</span><div class="body"><div class="ttl"><a href="https://www.google.com/maps/search/?api=1&query=25.03014%2C121.55427&query_place_id=ChIJB4taPsurQjQRLl26j8d9Xbo" target="_blank" rel="noopener"><bdi>Linjiang Night Market</bdi></a></div><div class="meta">שוק לילה בשין־יי</div><div class="say">שווקי הלילה הם מאטרקציות הדגל של טאיפיי, במיוחד כשחם: מגיעים אחרי השקיעה, עושים סיבוב בין הדוכנים וטועמים בכמה עצירות קטנות במקום ארוחה אחת. זה היה שוק טוב ונעים.</div></div></div>
+        </div>
+      </div>
+      <div class="day">
+        <div class="day-h"><span class="dt">2.10</span><span class="ti">היום האחרון בטאיוואן</span><span class="loc">טאיפיי, טאיוואן</span></div>
+        <div class="day-b">
+        <div class="line"><span class="kind shop">קניות</span><div class="body"><div class="ttl"><a href="https://www.google.com/maps/search/?api=1&query=25.05963%2C121.44951&query_place_id=ChIJZcvrU1-pQjQRmj8NpFikXmI" target="_blank" rel="noopener"><bdi>Honhui Plaza</bdi></a></div><div class="meta">חזרה לקניון שליד המלון</div></div></div>
+        <div class="line"><span class="kind eat">ארוחה</span><div class="body"><div class="ttl"><a href="https://www.google.com/maps/search/?api=1&query=25.06357%2C121.50113&query_place_id=ChIJT_8gBSOpQjQR9_Ck4yKHJXQ" target="_blank" rel="noopener"><bdi>Sanhe Night Market</bdi></a></div><div class="meta">סאנצ׳ונג · שוק לילה</div><div class="say">שוק לילה מקומי ומגניב. זו דרך מצוינת לסיים יום חם בטאיפיי.</div></div></div>
+        </div>
+      </div>
+      <div class="day">
+        <div class="day-h"><span class="dt">3.10</span><span class="ti">חזרה לקוריאה · פאנגיו</span><span class="loc">סיאול · פאנגיו</span></div>
+        <div class="day-b">
+        <div class="line"><span class="kind move">מעבר</span><div class="body"><div class="ttl">טיסה טאויואן → אינצ׳ון, ואז 72 ק״מ לפאנגיו</div><div class="meta">כשעה נסיעה מהשדה</div></div></div>
+        <div class="line"><span class="kind stay">לינה</span><div class="body"><div class="ttl"><a href="https://www.google.com/maps/search/?api=1&query=37.41331%2C127.09856&query_place_id=ChIJ72q6K8SnfDURklTIsLElpw4" target="_blank" rel="noopener"><bdi>Nine Tree by Parnas Seoul Pangyo</bdi></a></div><div class="meta">‏3–5.10 · 2 לילות</div><div class="say">מלון מודרני, מעוצב ונוח מאוד: חדרים מרווחים ונקיים עם מיטות מצוינות, בריכה נהדרת לכל הגילים וארוחת בוקר מגוונת וטעימה. יש גם מכבסה וחדר כושר. החיסרון הוא המרחק ממרכז סיאול; בחג השאטל לתחנה הקרובה הושבת, מה שהקשה עוד יותר על ההתניידות. מצוין לאוורלנד, פחות כבסיס לעיר.</div><div class="book"><a href="https://www.booking.com/searchresults.html?ss=Nine%20Tree%20by%20Parnas%20Seoul%20Pangyo" target="_blank" rel="noopener">בדיקת זמינות ומחירים ב־Booking.com</a></div></div></div>
+        <div class="line"><span class="kind eat">ארוחה</span><div class="body"><div class="ttl"><a href="https://www.google.com/maps/search/?api=1&query=Samcheongdong%20Shabu%20Pangyo%20I%20Square" target="_blank" rel="noopener"><bdi>Samcheongdong Shabu</bdi></a></div><div class="meta">ליד המלון בפאנגיו</div><div class="say">מסעדת שאבו מצוינת, קרובה מאוד למלון — ארוחת הערב המוצלחת של יום ההגעה מקוריאה.</div></div></div>
+        </div>
+      </div>
+      <div class="day">
+        <div class="day-h"><span class="dt">4.10</span><span class="ti">אוורלנד</span><span class="loc">יונגין</span></div>
+        <div class="day-b">
+        <div class="line"><span class="kind ">אטרקציה</span><div class="body"><div class="ttl"><a href="https://www.google.com/maps/search/?api=1&query=37.29391%2C127.20257&query_place_id=ChIJc9c0zgNUezURmIAjGbaKoR8" target="_blank" rel="noopener"><bdi>Everland</bdi></a></div><div class="meta">‏25 ק״מ מפאנגיו · יום שלם</div><div class="say">פארק שעשועים ברמה מאוד גבוהה. יום שלם, ושווה כל דקה.</div></div><span class="price">195,000 ₩<em>כרטיסים · ≈ ₪452</em></span></div>
+        </div>
+      </div>
+      <div class="day">
+        <div class="day-h"><span class="dt">5.10</span><span class="ti">מעבר למיונגדונג</span><span class="loc">סיאול · מיונגדונג</span></div>
+        <div class="day-b">
+        <div class="line"><span class="kind stay">לינה</span><div class="body"><div class="ttl"><a href="https://www.google.com/maps/search/?api=1&query=37.56162%2C126.97686&query_place_id=ChIJIerLovSifDURDkTqWqbdY4Q" target="_blank" rel="noopener"><bdi>Hotel Gracery Seoul</bdi></a></div><div class="meta">מיונגדונג · 5–10.10 · 5 לילות</div><div class="say">הבסיס המרכזי של הטיול. משם הכול במרחק הליכה או תחנה אחת.</div><div class="book"><a href="https://www.booking.com/searchresults.html?ss=Hotel%20Gracery%20Seoul" target="_blank" rel="noopener">בדיקת זמינות ומחירים ב־Booking.com</a></div></div></div>
+        <div class="line"><span class="kind ">אטרקציה</span><div class="body"><div class="ttl"><a href="https://www.google.com/maps/search/?api=1&query=37.52755%2C127.04289&query_place_id=ChIJVZzVHXmkfDURf6xI1LxtljM" target="_blank" rel="noopener"><bdi>Kia360</bdi></a></div><div class="meta">אפגוג׳ונג · כניסה חופשית</div><div class="say">מומלץ מאוד. מציגים שם דגמים חדישים ומיוחדים, אפשר להתנסות ולהצטלם בכל סוגי המכוניות.</div></div></div>
+        <div class="line"><span class="kind shop">קניות</span><div class="body"><div class="ttl"><a href="https://www.google.com/maps/search/?api=1&query=37.52847%2C127.04008&query_place_id=ChIJDWWmGJSjfDURjYXJW2oGlZ0" target="_blank" rel="noopener"><bdi>Galleria Department Store</bdi> · <bdi>Luxury Hall West</bdi></a></div><div class="meta">אפגוג׳ונג</div></div></div>
+        <div class="line"><span class="kind shop">קניות</span><div class="body"><div class="ttl"><a href="https://www.google.com/maps/search/?api=1&query=37.49694%2C127.05335&query_place_id=ChIJg5bNhxykfDURzO0C720UStY" target="_blank" rel="noopener"><bdi>LOTTE Department Store Gangnam</bdi></a></div><div class="meta">גנגנם</div></div></div>
+        </div>
+      </div>
+      <div class="day">
+        <div class="day-h"><span class="dt">6.10</span><span class="ti">מערב סיאול</span><span class="loc">סיאול</span></div>
+        <div class="day-b">
+        <div class="line"><span class="kind shop">קניות</span><div class="body"><div class="ttl"><a href="https://www.google.com/maps/search/?api=1&query=37.56357%2C126.97714&query_place_id=ChIJ-9K0FfOifDURiUOU9bnK2Vw" target="_blank" rel="noopener"><bdi>Olive Young</bdi></a></div><div class="meta">מיונגדונג · רשת הקוסמטיקה הקוריאנית, סניף בכל פינה</div></div></div>
+        <div class="line"><span class="kind eat">ארוחה</span><div class="body"><div class="ttl"><a href="https://www.google.com/maps/search/?api=1&query=37.56371%2C126.97874&query_place_id=ChIJTa0vOu-jfDURL2n7v0LzHCs" target="_blank" rel="noopener"><bdi>Cafe Biondien</bdi></a></div><div class="meta">מיונגדונג · ליד הווסטין</div><div class="say">בית קפה קטן וייחודי שהומלץ לנו על ידי הווסטין. הקפה היה מצוין.</div></div></div>
+        <div class="line"><span class="kind ">אטרקציה</span><div class="body"><div class="ttl"><a href="https://www.google.com/maps/search/?api=1&query=37.56438%2C126.98006&query_place_id=ChIJOU6vRvGifDURxaO44QBIj-I" target="_blank" rel="noopener"><bdi>The Westin Josun Seoul</bdi></a></div><div class="meta">מיונגדונג · חג</div><div class="say">בחג זה היה אחד המקומות היחידים הפתוחים. יש בו מאפייה מפורסמת ושווה מאוד, וארוחות בוקר מפנקות אך יקרות שלא ניסינו.</div></div></div>
+        <div class="line"><span class="kind ">אטרקציה</span><div class="body"><div class="ttl"><a href="https://www.google.com/maps/search/?api=1&query=37.56941%2C126.83503&query_place_id=ChIJ6x48UAGdfDURmnBHA9MWdZQ" target="_blank" rel="noopener"><bdi>Seoul Botanic Park</bdi></a></div><div class="meta">מאגוק, מערב סיאול</div><div class="say">מומלץ מאוד. החממה יפהפייה, והאזור סביבה מלא פסלים גדולים וכיפיים לצילומים. יצא לנו שם בוק משפחתי מוצלח במיוחד. זו נסיעה מערבה, אבל לא הרגישה כמו נסיעה רחוקה או כמו סטייה של יום שלם.</div></div><span class="price"><em>כניסה חופשית לפארק</em></span></div>
+        <div class="line"><span class="kind ">אטרקציה</span><div class="body"><div class="ttl"><a href="https://www.google.com/maps/search/?api=1&query=37.52793%2C127.04094&query_place_id=ChIJb3-VnEOlfDUR9W6Wig50HsE" target="_blank" rel="noopener"><bdi>K-Star Road</bdi></a></div><div class="meta">אפגוג׳ונג</div><div class="say">רחוב כיפי להסתובב בו, עם פסלי דובים של כוכבי <bdi>K-pop</bdi> לאורך הדרך.</div></div></div>
+        <div class="line"><span class="kind eat">ארוחה</span><div class="body"><div class="ttl"><a href="https://www.google.com/maps/search/?api=1&query=37.52758%2C127.03932&query_place_id=ChIJfXAjm4ejfDURO9ZHyfTF3S0" target="_blank" rel="noopener"><bdi>Daily Beer,</bdi> אפגוג׳ונג</a></div><div class="meta">אפגוג׳ונג · חג</div><div class="say">אחת ההפתעות של הטיול. הגענו בחג אחרי שהתקשינו למצוא מקום לאכול, וקיבלנו אוכל נהדר ושירות מצוין. מומלץ מאוד.</div></div></div>
+        </div>
+      </div>
+      <div class="day">
+        <div class="day-h"><span class="dt">7.10</span><span class="ti">יום ה־<bdi>DMZ</bdi></span><span class="loc">פאג׳ו · הגבול</span></div>
+        <div class="day-b">
+        <div class="line"><span class="kind move">מעבר</span><div class="body"><div class="ttl">אוטובוס מסיאול · יציאה 05:39</div><div class="meta">‏51 ק״מ מסיאול · יוצאים מוקדם. חשוב: צריך דרכונים פיזיים ולהגיע מצוידים באוכל; זה יום מאתגר מאוד מבחינה קולינרית.</div></div><span class="price">951 ₪<em>הסיור דרך <bdi>GetYourGuide</bdi></em></span></div>
+        <div class="line"><span class="kind ">אטרקציה</span><div class="body"><div class="ttl"><a href="https://www.google.com/maps/search/?api=1&query=37.89105%2C126.73995&query_place_id=ChIJVxUj0TLyfDURzO9cfK8_i0o" target="_blank" rel="noopener"><bdi>Imjingak</bdi></a></div><div class="meta">פארק השלום על נהר האימג׳ין</div><div class="say">נקודת הפתיחה של כל סיור <bdi>DMZ.</bdi></div></div></div>
+        <div class="line"><span class="kind ">אטרקציה</span><div class="body"><div class="ttl"><a href="https://www.google.com/maps/search/?api=1&query=37.93779%2C126.94708&query_place_id=ChIJVe_WvX2MfDUR5QLP_R6VZqg" target="_blank" rel="noopener"><bdi>Gamaksan Suspension Bridge</bdi></a></div><div class="meta">‏26 ק״מ מזרחה</div><div class="say">גשר תלוי יפהפה מעל הנקיק.</div></div></div>
+        <div class="line"><span class="kind ">אטרקציה</span><div class="body"><div class="ttl"><a href="https://www.google.com/maps/search/?api=1&query=37.91080%2C126.70590&query_place_id=ChIJbwBWybfzfDUR9P7GnBqiMSA" target="_blank" rel="noopener"><bdi>New Dora Observatory</bdi></a></div><div class="meta">תצפית אל תוך צפון קוריאה</div></div><span class="price">97 ₪<em>כניסה וקפה</em></span></div>
+        <div class="line"><span class="kind ">אטרקציה</span><div class="body"><div class="ttl"><a href="https://www.google.com/maps/search/?api=1&query=37.91665%2C126.69826&query_place_id=ChIJS3Dv5fXzfDURj3FHEIScjWk" target="_blank" rel="noopener"><bdi>The Third Tunnel</bdi></a></div><div class="meta">מנהרת החדירה השלישית</div><div class="say">המסע פנימה מאתגר: המנהרה נעשית נמוכה יותר ותחושת האוויר כבדה יותר ככל שיורדים. גם העלייה חזרה קשה, כך שכדאי להתאים ציפיות ונעליים.</div></div></div>
+        <div class="line"><span class="kind ">אטרקציה</span><div class="body"><div class="ttl"><a href="https://www.google.com/maps/search/?api=1&query=Myeongdong%20Shopping%20Street" target="_blank" rel="noopener">רחובות מיונגדונג</a></div><div class="meta">חזרה לסיאול בערב</div><div class="say">טיילנו ברחובות המרכזיים של מיונגדונג וזו הייתה חוויה מהנה מאוד. הילדים חגגו גם על טוסטים קוריאניים מוגזמים בדוכן מקומי.</div></div></div>
+        <div class="line"><span class="kind eat">ארוחה</span><div class="body"><div class="ttl"><a href="https://www.google.com/maps/search/?api=1&query=Isaac%20Toast%20Myeongdong" target="_blank" rel="noopener"><bdi>Isaac Toast &amp</bdi>; <bdi>Coffee</bdi></a></div><div class="meta">מיונגדונג · רשת</div><div class="say">רשת טוסטים קוריאניים שכדאי לטעום. אנחנו לא בטוחים איזה סניף היה שלנו, אבל הטוסטים של ארוחת הבוקר היו להיט אצל הילדים.</div></div></div>
+        <div class="line"><span class="kind eat">ארוחה</span><div class="body"><div class="ttl"><a href="https://www.google.com/maps/search/?api=1&query=37.90936%2C126.73412&query_place_id=ChIJ91xVQgjxfDURODvAq8uvrE4" target="_blank" rel="noopener"><bdi>DMZ Jangdankong Cafe</bdi></a></div><div class="meta">כפר האיחוד טונגיל־צ׳ון</div><div class="say">קונים כאן פולי סויה מקומיים.</div></div><span class="price">91 ₪<em>אגודת החקלאים</em></span></div>
+        </div>
+      </div>
+      <div class="day">
+        <div class="day-h"><span class="dt">8.10</span><span class="ti">נאמסאנגול ויואידו</span><span class="loc">סיאול</span></div>
+        <div class="day-b">
+        <div class="line"><span class="kind ">אטרקציה</span><div class="body"><div class="ttl"><a href="https://www.google.com/maps/search/?api=1&query=37.55931%2C126.99448&query_place_id=ChIJmylq-vyifDUR_r3t4Ve-w3k" target="_blank" rel="noopener"><bdi>Namsangol Hanok Village</bdi></a></div><div class="meta">‏28 <bdi>Toegye-ro 34-gil,</bdi> ג׳ונג-גו</div><div class="say">כפר בתי הנוק משוחזר במרכז העיר, כניסה חופשית. הגענו בדיוק בזמן פסטיבל ונשארנו שעות: הופעות, משחקים ופעילויות. יש גם עמדות צילום עם הנבוק.</div></div><span class="price"><em>כניסה חופשית</em></span></div>
+        <div class="line"><span class="kind ">אטרקציה</span><div class="body"><div class="ttl"><a href="https://www.google.com/maps/search/?api=1&query=37.56570%2C126.97686&query_place_id=ChIJGZGr6_KifDURCV2mRG9hAZ4" target="_blank" rel="noopener">כיכר העירייה וצ׳ונגייצ׳ון</a></div><div class="meta">הפסל הצבעוני <bdi>Spring</bdi> בכיכר צ׳ונגיי</div></div></div>
+        <div class="line"><span class="kind eat">ארוחה</span><div class="body"><div class="ttl"><a href="https://www.google.com/maps/search/?api=1&query=Retro%20Palco%20Coffee%20Roasters%20Seoul" target="_blank" rel="noopener"><bdi>Retro Palco Coffee Roasters</bdi></a></div><div class="meta">בית קפה · יונגדונגפו</div><div class="say">קפה נהדר במקום חדש שנפתח אז, המעוצב כולו כסטודיו לצילום. הקפה והחוויה במקום היו יוצאי דופן.</div></div></div>
+        </div>
+      </div>
+      <div class="day">
+        <div class="day-h"><span class="dt">9.10</span><span class="ti">צ׳ונצ׳ון ואי נאמי</span><span class="loc">גאפיונג</span></div>
+        <div class="day-b">
+        <div class="line"><span class="kind ">אטרקציה</span><div class="body"><div class="ttl"><a href="https://www.google.com/maps/search/?api=1&query=37.82537%2C127.88369&query_place_id=ChIJmWyoUCP6YjURlrKKvVD1W4o" target="_blank" rel="noopener"><bdi>Alpaca World</bdi></a></div><div class="meta">‏111 ק״מ מזרחה מסיאול</div><div class="say">אחד הלהיטים של הטיול ומומלץ מאוד. הזדמנות לבלות ממש עם האלפקות, ללטף ולהאכיל, וכולם נהנו מאוד.</div></div><span class="price">6,000 ₩<em>≈ ₪14 כניסה</em></span></div>
+        <div class="line"><span class="kind ">אטרקציה</span><div class="body"><div class="ttl"><a href="https://www.google.com/maps/search/?api=1&query=37.79300%2C127.52366&query_place_id=ChIJPSHWfi4nYzURMR_gAEsNiwg" target="_blank" rel="noopener">אי נאמי · יער ההרפתקאות <bdi>Trigo</bdi></a></div><div class="meta">בתוך אי נאמי</div><div class="say">מתקני חבלים בין העצים.</div></div><span class="price">167 ₪<em><bdi>Trip.com</bdi></em></span></div>
+        <div class="line"><span class="kind ">אטרקציה</span><div class="body"><div class="ttl"><a href="https://www.google.com/maps/search/?api=1&query=37.79576%2C127.52572&query_place_id=ChIJU7PRRlknYzURs8l-1YQK8-4" target="_blank" rel="noopener">אי נאמי</a></div><div class="meta">‏70 ק״מ חזרה לסיאול</div><div class="say">אהבנו מאוד. נעים להסתובב בין העצים, יש אופניים ופעילויות שונות, פארק חבלים, והרבה מבקרים שמגיעים עם כלבים. הלהיט הגדול הוא האומגה מעל המים אל האי.</div></div></div>
+        <div class="line"><span class="kind eat">ארוחה</span><div class="body"><div class="ttl"><a href="https://www.google.com/maps/search/?api=1&query=37.56266%2C126.97892&query_place_id=ChIJXcX9IG6jfDURjwfgP_vgyvA" target="_blank" rel="noopener"><bdi>RATROM</bdi> · בוקצ׳אנגדונג</a></div><div class="meta">בחזרה בסיאול, בערב</div><div class="say">בר קוקטיילים שענה על הציפיות ואף התעלה עליהן.</div></div><span class="price">124 ₪</span></div>
+        </div>
+      </div>
+      <div class="day">
+        <div class="day-h"><span class="dt">10.10</span><span class="ti">סינצ׳ון והונגדה, ומעבר לאיתאוון</span><span class="loc">סיאול</span></div>
+        <div class="day-b">
+        <div class="line"><span class="kind ">אטרקציה</span><div class="body"><div class="ttl"><a href="https://www.google.com/maps/search/?api=1&query=37.55806%2C126.98107&query_place_id=ChIJqfJIOfSjfDURS_7z0P4LofY" target="_blank" rel="noopener"><bdi>Overte</bdi></a></div><div class="meta">מיונגדונג</div><div class="say">הגעתי בגלל הדונאטס הטבעוניים, והם היו שווים מאוד.</div></div></div>
+        <div class="line"><span class="kind eat">ארוחה</span><div class="body"><div class="ttl"><a href="https://www.google.com/maps/search/?api=1&query=37.55527%2C126.93364&query_place_id=ChIJXUjGzqqZfDURheyyTvlAVz0" target="_blank" rel="noopener"><bdi>Pineapple Express,</bdi> סינצ׳ון</a></div><div class="meta">סינצ׳ון</div><div class="say">מין בול בסגנון אמריקאי: מנות גדולות, גדושות, מעט מושחתות ומאוד טעימות.</div></div><span class="price">97 ₪</span></div>
+        <div class="line"><span class="kind ">אטרקציה</span><div class="body"><div class="ttl">תספורת קוריאנית בהונגדה</div><div class="meta">אני ואלמוג</div><div class="say">תספורת אחלה, באווירה של ברברשופ קוריאני קלאסי. ניסינו גם לקבוע לילדים שיעור טאקוונדו, אבל זה לא הסתדר.</div></div></div>
+        <div class="line"><span class="kind stay">לינה</span><div class="body"><div class="ttl"><a href="https://www.google.com/maps/search/?api=1&query=37.53646%2C126.98936&query_place_id=ChIJ6argrUmifDUR0eDSdSekP_0" target="_blank" rel="noopener"><bdi>Stay In Itaewon</bdi></a></div><div class="meta">נוקסאפיונג · 10–13.10 · 3 לילות</div><div class="say">כניסה עצמאית. יש מדרגות מהקומה הראשונה, שווה לדעת מראש עם מזוודות.</div><div class="book"><a href="https://www.booking.com/searchresults.html?ss=Stay%20In%20Itaewon%20Seoul" target="_blank" rel="noopener">בדיקת זמינות ומחירים ב־Booking.com</a></div></div></div>
+        </div>
+      </div>
+      <div class="day">
+        <div class="day-h"><span class="dt">11.10</span><span class="ti">גנגנם ויער סיאול</span><span class="loc">סיאול</span></div>
+        <div class="day-b">
+        <div class="line"><span class="kind ">אטרקציה</span><div class="body"><div class="ttl"><a href="https://www.google.com/maps/search/?api=1&query=Seoul%20Forest" target="_blank" rel="noopener"><bdi>Seoul Forest</bdi></a></div><div class="meta">סונגסו · ליד תחנת <bdi>Seoul Forest</bdi></div><div class="say">מומלץ מאוד למשפחות: פארק עירוני גדול ונעים עם שבילים, מדשאות, אזורי טבע, מרחבים לילדים וחיבור יפה לשכונת סונגסו. אנחנו ממש נהנינו לטייל כאן.</div></div></div>
+        <div class="line"><span class="kind shop">קניות</span><div class="body"><div class="ttl"><a href="https://www.google.com/maps/search/?api=1&query=37.53380%2C126.99004&query_place_id=ChIJ-_Kgf-2ifDURBgoGideqLsA" target="_blank" rel="noopener"><bdi>Itaewon Market</bdi></a></div><div class="meta">איתאוון</div></div></div>
+        </div>
+      </div>
+      <div class="day">
+        <div class="day-h"><span class="dt">12.10</span><span class="ti">הונגדה ודונגדאמון</span><span class="loc">סיאול</span></div>
+        <div class="day-b">
+        <div class="line"><span class="kind eat">ארוחה</span><div class="body"><div class="ttl"><a href="https://www.google.com/maps/search/?api=1&query=37.54313%2C126.98754&query_place_id=ChIJl8_KawCjfDURScR_ge4e6s8" target="_blank" rel="noopener"><bdi>Maple House</bdi></a></div><div class="meta">יונגסאן · בראנץ׳</div><div class="say">פתחנו כאן את הבוקר בבראנץ׳ יוצא דופן — אחת מארוחות הבוקר הזכורות של הטיול.</div></div></div>
+        <div class="line"><span class="kind ">אטרקציה</span><div class="body"><div class="ttl"><a href="https://www.google.com/maps/search/?api=1&query=37.55419%2C126.92248&query_place_id=ChIJY1TpNNuYfDUR2uoHfH8zI8c" target="_blank" rel="noopener"><bdi>Hongdae Shopping Street</bdi></a></div><div class="meta">באותו יום היה שם פסטיבל רחוב עם קהל גדול והופעות</div></div></div>
+        <div class="line"><span class="kind ">אטרקציה</span><div class="body"><div class="ttl"><a href="https://www.google.com/maps/search/?api=1&query=37.55091%2C126.92113&query_place_id=ChIJWXqPutqYfDURbNFoVIAJnjY" target="_blank" rel="noopener"><bdi>KT&amp</bdi>;<bdi>G Sangsangmadang</bdi></a></div><div class="meta">מרכז תרבות בהונגדה</div></div></div>
+        <div class="line"><span class="kind ">אטרקציה</span><div class="body"><div class="ttl"><a href="https://www.google.com/maps/search/?api=1&query=37.56653%2C127.00922&query_place_id=ChIJ8xRYr29FezUR3AtFqx2pIlw" target="_blank" rel="noopener"><bdi>Dongdaemun Design Plaza</bdi> (<bdi>DDP</bdi>)</a></div><div class="meta">מיונגדונג</div></div></div>
+        <div class="line"><span class="kind shop">קניות</span><div class="body"><div class="ttl"><a href="https://www.google.com/maps/search/?api=1&query=37.53448%2C126.99214&query_place_id=ChIJi9lrGUqifDURe7qQoJ2-5kQ" target="_blank" rel="noopener"><bdi>Itaewon Nike Jordan Basketball</bdi></a></div><div class="meta">איתאוון</div></div></div>
+        </div>
+      </div>
+      <div class="day">
+        <div class="day-h"><span class="dt">13.10</span><span class="ti">הביתה</span><span class="loc">סיאול → תל אביב</span></div>
+        <div class="day-b">
+        <div class="line"><span class="kind move">מעבר</span><div class="body"><div class="ttl">‏07:00 יציאה לאינצ׳ון · 59 ק״מ</div></div></div>
+        <div class="line"><span class="kind move">מעבר</span><div class="body"><div class="ttl"><bdi>LO098</bdi> · אינצ׳ון 11:20 → ורשה 17:10</div><div class="meta">בואינג 787-9</div></div></div>
+        <div class="line"><span class="kind move">מעבר</span><div class="body"><div class="ttl"><bdi>LO151</bdi> · ורשה 23:00 → תל אביב 03:50</div><div class="meta">בואינג 737 <bdi>MAX 8</bdi> · סה״כ 22 שעות ו־30 דקות</div></div></div>
+        </div>
+      </div>
+</section>
+
+<section id="eat">
+  <h2>איפה לאכול — הרשימה המסוננת</h2>
+  <p class="lede">המקומות שהיינו חוזרים אליהם, מתוך כל הארוחות של הטיול.</p>
+  <div class="picks">
+      <div class="pick"><div class="nm"><a href="https://www.google.com/maps/search/?api=1&query=Gourmet494%20Shinsegae%20Gangnam" target="_blank" rel="noopener"><bdi>Gourmet494</bdi></a></div><div class="ct"><bdi>Shinsegae Gangnam</bdi> · סיאול</div><p>פוד קורט מעולה עם מבחר גדול של מנות וקינוחים. חזרנו פעמיים; יקר יחסית, אבל שווה.</p></div>
+      <div class="pick"><div class="nm"><a href="https://www.google.com/maps/search/?api=1&query=Isaac%20Toast%20Myeongdong" target="_blank" rel="noopener"><bdi>Isaac Toast &amp</bdi>; <bdi>Coffee</bdi></a></div><div class="ct">מיונגדונג · רשת</div><p>טוסטים קוריאניים מוגזמים וכיפיים לארוחת בוקר. הילדים אהבו במיוחד.</p></div>
+      <div class="pick"><div class="nm"><a href="https://www.google.com/maps/search/?api=1&query=37.48152%2C126.99258&query_place_id=ChIJwcTGtOShfDUR5h4d-OXq_io" target="_blank" rel="noopener"><bdi>Nets</bdi></a></div><div class="ct">קוריאני · סאוצ׳ו, סיאול · ₪219</div><p>ארוחת הערב הראשונה של הטיול ואחת הטובות בכולו. מקום זעיר, אוכל ושירות מצוינים.</p></div>
+      <div class="pick"><div class="nm"><a href="https://www.google.com/maps/search/?api=1&query=37.55527%2C126.93364&query_place_id=ChIJXUjGzqqZfDURheyyTvlAVz0" target="_blank" rel="noopener"><bdi>Pineapple Express</bdi></a></div><div class="ct">סינצ׳ון · ₪97</div><p>בולים בסגנון אמריקאי: מנות גדולות, גדושות, מעט מושחתות ומאוד טעימות.</p></div>
+      <div class="pick"><div class="nm"><a href="https://www.google.com/maps/search/?api=1&query=37.55806%2C126.98107&query_place_id=ChIJqfJIOfSjfDURS_7z0P4LofY" target="_blank" rel="noopener"><bdi>Overte</bdi></a></div><div class="ct">מיונגדונג · דונאטס טבעוניים</div><p>הגענו במיוחד בגלל הדונאטס הטבעוניים, והם היו שווים מאוד.</p></div>
+      <div class="pick"><div class="nm"><a href="https://www.google.com/maps/search/?api=1&query=37.52758%2C127.03932&query_place_id=ChIJfXAjm4ejfDURO9ZHyfTF3S0" target="_blank" rel="noopener"><bdi>Daily Beer</bdi></a></div><div class="ct">אפגוג׳ונג</div><p>אוכל נהדר ושירות מצוין. הפתעה מצוינת של ערב חג.</p></div>
+      <div class="pick"><div class="nm"><a href="https://www.google.com/maps/search/?api=1&query=37.56266%2C126.97892&query_place_id=ChIJXcX9IG6jfDURjwfgP_vgyvA" target="_blank" rel="noopener"><bdi>RATROM</bdi></a></div><div class="ct">בוקצ׳אנגדונג · ₪124</div><p>בר קוקטיילים שענה על הציפיות ואף התעלה עליהן.</p></div>
+      <div class="pick"><div class="nm"><a href="https://www.google.com/maps/search/?api=1&query=%E9%85%89%E6%99%82%E6%9A%AE%E5%85%89%20Youshi%20Twilight%20Cafe%20Jiufen" target="_blank" rel="noopener"><bdi>Youshi Twilight Cafe</bdi> · 酉時暮光</a></div><div class="ct">ג׳יופן, טאיוואן</div><p>פנינה נסתרת ליד הרחוב העתיק, עם תצפית יפה, משקאות וקינוחים מצוינים.</p></div>
+      <div class="pick"><div class="nm"><a href="https://www.google.com/maps/search/?api=1&query=Ramble%20Cafe%20Taipei" target="_blank" rel="noopener"><bdi>Ramble Cafe</bdi></a></div><div class="ct">טאיפיי</div><p>בית קפה קטן ומומלץ מאוד, ליד לונגשאן.</p></div>
+      <div class="pick"><div class="nm"><a href="https://www.google.com/maps/search/?api=1&query=25.06357%2C121.50113&query_place_id=ChIJT_8gBSOpQjQR9_Ck4yKHJXQ" target="_blank" rel="noopener"><bdi>Sanhe Night Market</bdi></a></div><div class="ct">שוק לילה · טאיפיי</div><p>שוק לילה מגניב, מחוץ למסלול התיירותי.</p></div>
+  </div>
+</section>
+
+<section id="do">
+  <h2>מחירי אטרקציות</h2>
+  <p class="lede">מחירים ששילמנו בפועל, לצד מחירים עדכניים שנוספו רק כשלא היה תיעוד. תמיד בודקים מחדש לפני הזמנה.</p>
+  <table>
+    <tr><th>אטרקציה</th><th>מחיר מקומי</th><th>בשקלים</th></tr>
+    <tr><td><bdi>Everland</bdi> — כרטיסים לחמישה</td><td class="n">195,000 ₩</td><td>≈ ₪452 · עם אוכל, לוקרים ותוספות בפארק היום הגיע ל־₪759</td></tr><tr><td>סיור <bdi>DMZ</bdi> מלא (<bdi>GetYourGuide</bdi>)</td><td class="n"></td><td>₪951 · כולל אימג׳ינגאק, המנהרה השלישית ותצפית דורה</td></tr><tr><td><bdi>New Dora Observatory</bdi></td><td class="n">25,500 ₩</td><td>≈ ₪97 כולל בית הקפה</td></tr><tr><td><bdi>Taipei 101</bdi> — תצפית</td><td class="n">450 <bdi>TWD</bdi></td><td>≈ ₪48</td></tr><tr><td>אי נאמי (<bdi>Trip.com</bdi>)</td><td class="n">72,000 ₩</td><td>≈ ₪167</td></tr><tr><td><bdi>Alpaca World</bdi></td><td class="n">6,000 ₩</td><td>≈ ₪14 ששילמנו · מחיר באתר כיום: 18,000 ₩ לאדם, לפני תוספות</td></tr><tr><td><bdi>NANTA Theatre</bdi></td><td class="n">40,000–70,000 ₩</td><td>מחיר רשמי נוכחי לפי קטגוריית מושב · התשלום שלנו היה במזומן</td></tr><tr><td><bdi>Starfield Library, COEX</bdi></td><td class="n"></td><td>חינם</td></tr><tr><td><bdi>Seoul Botanic Park</bdi></td><td class="n"></td><td>חינם לפארק</td></tr><tr><td><bdi>Namsangol Hanok Village</bdi></td><td class="n"></td><td>חינם</td></tr><tr><td><bdi>Lungshan Temple</bdi></td><td class="n"></td><td>חינם</td></tr><tr><td>שווקי לילה בטאיפיי</td><td class="n"></td><td>חינם, משלמים על האוכל</td></tr>
+  </table>
+</section>
+
+<section id="tips">
+  <h2>מה הייתי אומר למי שנוסע</h2>
+  <div class="tips">
+    <div class="tip"><h4>טסים דרך ורשה רק אם יש לזה סיבה</h4><p>במקרה שלנו המסלול הוזיל משמעותית את הטיסות: כ־₪3,046 לאדם, שהם בערך $830 במועד ההזמנה. אחרת, הוא הגיוני רק אם רוצים להוסיף את ורשה לקניות: היא זולה מקוריאה. עצרנו ללילה במקום להמתין חמש שעות בשדה, ו־<bdi>Factory Ursus</bdi> שווה בוקר שלם.</p></div><div class="tip"><h4>שישה בסיסי לינה ב־22 ימים זה הרבה</h4><p>בפועל ארזנו מחדש שש פעמים. אם היינו עושים את זה שוב — שני בסיסים בסיאול במקום ארבעה, ולוותר על פאנגיו לטובת נסיעה ארוכה יותר לאוורלנד.</p></div><div class="tip"><h4>הג׳ט לג הוא סיפור קוריאני, לא טאיוואני</h4><p>גם בטיול הקודם שלנו לפני עשור סבלנו מג׳ט־לג רציני בימים הראשונים. החדשות הטובות: קוריאה וטאיוואן חיות מאוד בערב ובלילה, כך שאפשר להתחיל מאוחר ולסיים מאוחר בלי להרגיש שהחמצתם את העיר.</p></div><div class="tip"><h4>טאיוואן הייתה נחמדה, אבל בדיעבד היינו נשארים יותר בקוריאה</h4><p>ג׳יופן ושווקי הלילה היו מוצלחים, אבל אם היינו חוזרים היינו מדלגים על הרגל הטאיוואנית ומקדישים את הימים לקוריאה. הפעם לא שילבנו את ג׳ג׳ו, שהיינו בה בטיול הקודם ומומלצת מאוד.</p></div><div class="tip"><h4>דרכונים ל־<bdi>DMZ</bdi></h4><p>לסיור ה־<bdi>DMZ</bdi> חייבים דרכונים פיזיים. הסיור יוצא מוקדם — 05:39 מסיאול — וחוזר אחרי הצהריים.</p></div><div class="tip"><h4>מה תכננו ולא הספקנו</h4><p>פסטיבל הזיקוקים של סיאול (27.9, ויתרנו עליו לטובת פסטיבל גנגנם), מקדש ג׳ונגמיו, הכפר הקוריאני המסורתי, <bdi>Garden of Morning Calm</bdi> שהיה אמור להשתלב עם נאמי, הפארקים הלאומיים בוקהאנסאן וסאורוקסאן, ובטאיפיי — היכל צ׳יאנג קאי־שק, שוק הלילה שימנדינג, <bdi>Shuidui Park,</bdi> רכבל מאוקונג, גן החיות והר הפיל.</p></div><div class="tip"><h4>הפארק הבוטני של סיאול שווה את הנסיעה מערבה</h4><p>מאגוק נמצאת במערב העיר, אבל זו לא נסיעה חריגה או סטייה של יום שלם. החממה, הפסלים במרחב והצילומים המשפחתיים הפכו אותו לאחד הביקורים המוצלחים בעיר.</p></div><div class="tip"><h4>אוורלנד שווה ביותר</h4><p>יום שלם בפארק שעשועים ברמה גבוהה. <bdi>Panda World</bdi> ו־<bdi>Thunder Falls</bdi> שווים את התור.</p></div>
+  </div>
+</section>
+
+<footer>
+  <strong>קוריאה, טאיוואן וורשה · 23.9–14.10.2025</strong><br>
+  כל מקום שמופיע במדריך מקושר למפה. מחירים ושעות פתיחה עשויים להשתנות, לכן כדאי לוודא לפני הנסיעה.
+</footer>
+
+</div>
+</body>
+</html>
