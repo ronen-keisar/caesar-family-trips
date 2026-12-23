@@ -1,3 +1,5 @@
+> **Retired, December 2026.** Do not add new guides here. Each trip has one source, its trip site, and the old guide pages redirect to it. The steps below are kept for reference only.
+
 # Adding a trip to Caesar Family Trips
 
 This repository is the durable source of truth for the public family-trip library. Each trip is a self-contained static guide, linked from the homepage and published through GitHub Pages.
